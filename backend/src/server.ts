@@ -10,6 +10,6 @@ app.get("/", (_request, response) => {
   return response.json({ Mensagem: "Servidor Rodando" })
 })
 
-app.listen(4000, () => {
+app.listen(process.env.PORT, () => {
   console.log("Servidor rodando!")
 })
