@@ -2,8 +2,14 @@ import { z } from "zod"
 
 export const userSchema = z.object({
   body: z.object({
-    name: z.string("O nome precisa ser uma string").trim().min(3, "O nome precisa ter pelo menos 3 caracteres"),
-    email: z.email("Digite um e-mail válido"),
-    password: z.string("A senha precisa ser uma string").min(3, "A senha precisa ter pelo menos 3 caracteres")
+    name: 
+      z.string("O nome precisa ser uma string")
+      .trim()
+      .min(3, "O nome precisa ter pelo menos 3 caracteres"),
+    email: 
+      z.email("Digite um e-mail válido"),
+    password: 
+      z.string("A senha precisa ser uma string")
+      .min(3, "A senha precisa ter pelo menos 3 caracteres")
   })
 })
