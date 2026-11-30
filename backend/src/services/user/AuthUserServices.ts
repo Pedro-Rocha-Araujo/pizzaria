@@ -28,7 +28,7 @@ export class AuthUserService {
       { name: checkUser.name, email: checkUser.email },
       process.env.JWT_PASSWORD as string,
       { subject: checkUser.id, expiresIn: "1h" }
-    )
+    ) 
 
     return {
       id: checkUser.id,
