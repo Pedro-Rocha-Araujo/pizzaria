@@ -4,7 +4,7 @@ import { DetailsUserServices } from "../../services/user/DetailsUserServices.js"
 export class DetailsUserController {
   async handle(request: Request, response: Response) {
 
-    const { user_id } = request.body 
+    const { user_id } = request
   
     const detailsUserServices = new DetailsUserServices
 
