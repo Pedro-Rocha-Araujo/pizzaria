@@ -9,7 +9,7 @@ app.use(express.json())
 app.use(cors())
 app.use(userRouter)
 
-app.use((error: Error, _request: Request, response: Response)=> {
+app.use((error: Error, _request: Request, response: Response, next: NextFunction)=> {
   if(error instanceof Error) {
     return response.status(400).json({
       error: error.message
