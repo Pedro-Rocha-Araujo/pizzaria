@@ -3,11 +3,14 @@ import cors from "cors"
 import "dotenv/config"
 
 import userRouter from "./routes/UserRouter.js"
+import categoryRouter from "./routes/CategoryRoutes.js"
 
 const app = express()
 app.use(express.json())
 app.use(cors())
+// Configurando os Routers
 app.use(userRouter)
+app.use(categoryRouter)
 
 app.use((error: Error, _request: Request, response: Response, next: NextFunction)=> {
   if(error instanceof Error) {
@@ -18,10 +21,6 @@ app.use((error: Error, _request: Request, response: Response, next: NextFunction
   return response.status(500).json({
     error: "Erro no servidor"
   })
-})
-
-app.get("/", (_request, response) => {
-  return response.json({ Mensagem: "Servidor Rodando" })
 })
 
 app.listen(process.env.PORT, () => {
