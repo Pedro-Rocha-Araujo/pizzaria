@@ -41,10 +41,28 @@ export class CreateProductService {
         const bufferStream = Readable.from(imageBuffer)
         bufferStream.pipe(uploadStream)
       })
-      console.log(result)
-      bannerUrl = result.url
+      bannerUrl = result.secure_url 
     } catch(error) {
       throw new Error("Erro ao fazer o upload da imagem")
     }
+    const newProduct = await prisma.product.create({
+      data: {
+        name: name,
+        price: Number(price),
+        description: description,
+        banner: bannerUrl,
+        category_id: category_id
+      },
+      select: {
+        id: true,
+        name: true,
+        price: true,
+        description: true,
+        category_id: true,
+        banner: true,
+        createdAt: true
+      }
+    })
+    return newProduct
   }
 }
