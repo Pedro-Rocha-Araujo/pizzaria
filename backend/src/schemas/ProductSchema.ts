@@ -20,3 +20,9 @@ export const newProductSchema = z.object({
     category_id: z.uuid("Id da categoria inválido")
   })
 })
+
+export const productIdSchema = z.object({
+  params: z.object({
+    product_id: z.uuid("Id inválido")
+  })
+})
