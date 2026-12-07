@@ -12,3 +12,16 @@ export const createOrderSchema = z.object({
       .optional()
   })
 })
+
+export const AddItemOrderSchema = z.object({
+  params: z.object({
+    order_id: z.uuid("Infomre um ID válido para o pedido")
+  }),
+  body: z.object({
+    product_id: z.uuid("Informe um ID Válido para o produto"),
+    amount: 
+      z.number("Informe um número para a quantidade")
+      .int("Informe um número inteiro")
+      .positive("Informe um número positivo")
+  })
+})
