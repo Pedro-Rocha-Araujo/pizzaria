@@ -1,5 +1,11 @@
 import { z } from "zod"
 
+export const showOrderSchema = z.object({
+  params: z.object({
+    order_id: z.uuid("Informe um ID válido para o pedido")
+  })
+})
+
 export const createOrderSchema = z.object({
   body: z.object({
     table: 
