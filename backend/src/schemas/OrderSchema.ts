@@ -25,3 +25,9 @@ export const AddItemOrderSchema = z.object({
       .positive("Informe um número positivo")
   })
 })
+
+export const DeleteItemOrderSchema = z.object({
+  params: z.object({
+    item_id: z.uuid("Informe um ID válido para o item")
+  })
+})
