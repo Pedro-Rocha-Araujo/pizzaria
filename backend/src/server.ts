@@ -5,6 +5,7 @@ import "dotenv/config"
 import userRouter from "./routes/UserRouter.js"
 import categoryRouter from "./routes/CategoryRoutes.js"
 import productRouter from "./routes/ProductRoutes.js"
+import orderRouter from "./routes/OrderRouter.js"
 
 const app = express()
 app.use(express.json())
@@ -13,6 +14,7 @@ app.use(cors())
 app.use(userRouter)
 app.use(categoryRouter)
 app.use(productRouter)
+app.use(orderRouter)
 
 app.use((error: Error, _request: Request, response: Response, next: NextFunction)=> {
   if(error instanceof Error) {
