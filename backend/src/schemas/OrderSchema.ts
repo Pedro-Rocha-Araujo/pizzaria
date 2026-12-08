@@ -19,7 +19,7 @@ export const createOrderSchema = z.object({
   })
 })
 
-export const AddItemOrderSchema = z.object({
+export const addItemOrderSchema = z.object({
   params: z.object({
     order_id: z.uuid("Infomre um ID válido para o pedido")
   }),
@@ -32,7 +32,19 @@ export const AddItemOrderSchema = z.object({
   })
 })
 
-export const DeleteItemOrderSchema = z.object({
+export const sendOrderSchema = z.object({
+  params: z.object({
+    order_id: z.uuid("Informe um ID válido para o pedido")
+  }),
+  body: z.object({
+    name: 
+      z.string("Infomre um texto")
+      .trim()
+      .min(3, "O nome precisa ter pelo menos 3 caracteres")
+  })
+})
+
+export const deleteItemOrderSchema = z.object({
   params: z.object({
     item_id: z.uuid("Informe um ID válido para o item")
   })
