@@ -2,7 +2,12 @@ import { Router } from "express"
 import { AuthMiddleware } from "../middlewares/AuthMiddleware.js"
 import { validateSchema } from "../middlewares/ValidateSchema.js"
 import { 
-  showOrderSchema, createOrderSchema, addItemOrderSchema, sendOrderSchema, deleteItemOrderSchema 
+  showOrderSchema, 
+  createOrderSchema, 
+  addItemOrderSchema, 
+  sendOrderSchema, 
+  finishOrderSchema,
+  deleteItemOrderSchema 
 } from "../schemas/OrderSchema.js"
 
 import { ListOrderController } from "../controllers/order/ListOrderController.js"
@@ -10,6 +15,7 @@ import { ShowOrderController } from "../controllers/order/ShowOrderController.js
 import { CreateOrderController } from "../controllers/order/CreateOrderController.js"
 import { AddItemOrderController } from "../controllers/order/AddItemOrderController.js"
 import { SendOrderController } from "../controllers/order/SendOrderController.js"
+import { FinishOrderController } from "../controllers/order/FinishOrderController.js"
 import { DeleteItemOrderController } from "../controllers/order/DeleteItemOrderController.js"
 
 const orderRouter = Router()
@@ -42,6 +48,12 @@ orderRouter.patch(
   AuthMiddleware,
   validateSchema(sendOrderSchema),
   new SendOrderController().handle
+)
+orderRouter.patch(
+  "/order/finish/:order_id",
+  AuthMiddleware,
+  validateSchema(finishOrderSchema),
+  new FinishOrderController().handle
 )
 orderRouter.delete(
   "/order/delete-item/:item_id",
