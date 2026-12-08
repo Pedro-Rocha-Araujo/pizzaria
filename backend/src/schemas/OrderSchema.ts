@@ -55,3 +55,9 @@ export const deleteItemOrderSchema = z.object({
     item_id: z.uuid("Informe um ID válido para o item")
   })
 })
+
+export const deleteOrderSchema = z.object({
+  params: z.object({
+    order_id: z.uuid("Informe um ID válido para o pedido")
+  })
+})

@@ -7,7 +7,8 @@ import {
   addItemOrderSchema, 
   sendOrderSchema, 
   finishOrderSchema,
-  deleteItemOrderSchema 
+  deleteItemOrderSchema,
+  deleteOrderSchema
 } from "../schemas/OrderSchema.js"
 
 import { ListOrderController } from "../controllers/order/ListOrderController.js"
@@ -17,6 +18,7 @@ import { AddItemOrderController } from "../controllers/order/AddItemOrderControl
 import { SendOrderController } from "../controllers/order/SendOrderController.js"
 import { FinishOrderController } from "../controllers/order/FinishOrderController.js"
 import { DeleteItemOrderController } from "../controllers/order/DeleteItemOrderController.js"
+import { DeleteOrderController } from "../controllers/order/DeleteOrderController.js"
 
 const orderRouter = Router()
 
@@ -60,6 +62,12 @@ orderRouter.delete(
   AuthMiddleware,
   validateSchema(deleteItemOrderSchema),
   new DeleteItemOrderController().handle
+)
+orderRouter.delete(
+  "/order/:order_id",
+  AuthMiddleware,
+  validateSchema(deleteOrderSchema),
+  new DeleteOrderController().handle
 )
 
 export default orderRouter
