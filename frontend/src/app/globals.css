@@ -2,10 +2,21 @@
 
 @theme {
   --color-background: oklch(0.1804 0.03 268.34);
+  --color-background-card: oklch(0.2204 0.0305 269.66);
   --color-brand: #f49824;
-  --color-marca: oklch(0.62 0.25 12);
+  --color-border-card: oklch(0.0224 0.0305 269.66);
+  --color-border-inputs: oklch(0.3491 0.0199 269.56)
 }
 
 body {
   font-family: Arial, Helvetica, sans-serif;
+}
+
+
+button:hover {
+  cursor: pointer;
+}
+
+input {
+  outline: none;
 }
