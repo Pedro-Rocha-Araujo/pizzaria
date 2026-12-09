@@ -1,8 +1,14 @@
+'use client'
+
+import { useActionState } from "react"
 import Link from "next/link"
+import { registerAction } from "@/actions/auth"
 
 export default function RegisterForm() {
+  const [state, formAction, isLoading] = useActionState(registerAction, null)
+
   return (
-    <div 
+    <div  
       className="
         w-full max-w-2xl 
         flex-col items-center 
@@ -12,7 +18,7 @@ export default function RegisterForm() {
       <h1 className="text-center font-bold text-4xl 1sm:text-5xl pt-10 pb-2 text-brand">
         Pizzaria
       </h1>
-      <form className="w-full space-y-3 py-2 px-3">
+      <form action={formAction} className="w-full space-y-3 py-2 px-3">
 
         <div className="grid space-y-1">
           <label className="text-white text-sm sm:text-base">Nome completo</label>
@@ -20,6 +26,7 @@ export default function RegisterForm() {
             className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
             placeholder="Digite seu nome"
             type="text"
+            name="name"
             required
             minLength={2}
           />
@@ -31,6 +38,7 @@ export default function RegisterForm() {
             className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
             placeholder="Digite seu email"
             type="email"
+            name="email"
             required
           />
         </div>
@@ -41,12 +49,13 @@ export default function RegisterForm() {
             className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
             placeholder="Digite sua senha"
             type="password"
+            name="password"
             required
           />
         </div>
 
         <button className="w-full py-3 mt-1 text-sm sm:text-base rounded-md text-white bg-brand">
-          Criar conta
+          {isLoading ? "Carregando" : "Criar conta"}
         </button>
 
       </form>
