@@ -1,5 +1,11 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(0.1804 0.03 268.34);
+  --color-brand: #f49824;
+  --color-marca: oklch(0.62 0.25 12);
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
 }
