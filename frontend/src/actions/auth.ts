@@ -1,7 +1,7 @@
 'use server'
 
 import axios from "axios"
-import { setToken } from "@/lib/cookie"
+import { getToken, setToken } from "@/lib/cookie"
 
 export interface FormRegister {
   name: string,
@@ -46,4 +46,17 @@ export async function loginAction(data: FormLogin) {
   } catch(error) {
     throw error
   }
+}
+
+export async function getProfile() {
+  const token = await getToken()
+  if(!token) {
+    return 
+  }
+  const response = await authApi.get("/details", {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  })
+  return response.data
 }
