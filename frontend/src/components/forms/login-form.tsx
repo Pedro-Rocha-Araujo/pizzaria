@@ -18,7 +18,7 @@ export default function LoginForm() {
   async function handleLogin(data: FormLogin) {
     try {
       await loginAction(data)
-      // router.replace("/auth/login")
+      router.replace("/private/dashboard")
     } catch(error) {
       if (isAxiosError(error)) {
         toast.error("Erro ao fazer o login")

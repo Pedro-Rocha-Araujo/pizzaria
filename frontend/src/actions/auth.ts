@@ -1,6 +1,7 @@
 'use server'
 
 import axios from "axios"
+import { setToken } from "@/lib/cookie"
 
 export interface FormRegister {
   name: string,
@@ -40,6 +41,7 @@ export async function loginAction(data: FormLogin) {
       email: email, 
       password: password
     })
+    await setToken(response.data.token)
     return response.data
   } catch(error) {
     throw error
