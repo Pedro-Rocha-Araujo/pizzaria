@@ -1,4 +1,4 @@
-'use client'
+'use server'
 
 import axios from "axios"
 
@@ -40,7 +40,6 @@ export async function loginAction(data: FormLogin) {
       email: email, 
       password: password
     })
-    console.log(response.data.token)
     return response.data
   } catch(error) {
     throw error
