@@ -1,18 +1,14 @@
 'use server'
 
-interface RegisterActionProps {
+import axios from "axios"
+
+export interface FormRegister {
   name: string,
   email: string,
   password: string
 }
 
-export async function registerAction(
-  prevState: { success: boolean, error: string } | null,
-  formData: FormData
-) {
-  const name = formData.get("name")
-  const email = formData.get("email")
-  const password = formData.get("password")
+export async function registerAction(data: FormRegister) {
+  const { name, email, password } = data
   console.log(name, email, password)
-  return { success: true, error: "" }
 }

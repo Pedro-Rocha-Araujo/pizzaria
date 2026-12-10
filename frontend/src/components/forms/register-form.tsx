@@ -1,16 +1,18 @@
 'use client'
 
-import { useActionState } from "react"
 import Link from "next/link"
-import { registerAction } from "@/actions/auth"
+import { useForm } from "react-hook-form"
+import { FormRegister, registerAction } from "@/actions/auth"
 
 export default function RegisterForm() {
-  const [state, formAction, isLoading] = useActionState(registerAction, null)
+  const { 
+    register, handleSubmit, formState: { isSubmitting, errors }
+  } = useForm<FormRegister>()
 
   return (
     <div  
       className="
-        w-full max-w-2xl 
+        w-full max-w-2xl  py-1
         flex-col items-center 
         border border-border-inputs rounded-lg
         bg-background-card"
@@ -18,17 +20,18 @@ export default function RegisterForm() {
       <h1 className="text-center font-bold text-4xl 1sm:text-5xl pt-10 pb-2 text-brand">
         Pizzaria
       </h1>
-      <form action={formAction} className="w-full space-y-3 py-2 px-3">
+      <form onSubmit={handleSubmit(registerAction)} className="w-full space-y-3 py-2 px-3">
 
         <div className="grid space-y-1">
           <label className="text-white text-sm sm:text-base">Nome completo</label>
           <input 
             className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
             placeholder="Digite seu nome"
-            type="text"
-            name="name"
-            required
-            minLength={2}
+            { ...register("name", {
+              setValueAs: (value)=> value.trim(),
+              required: "O nome é obrigatório",
+              minLength: { value: 3, message: "O nome precisa ter pelo menos 3 caracteres" }
+            }) }
           />
         </div>
 
@@ -38,8 +41,10 @@ export default function RegisterForm() {
             className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
             placeholder="Digite seu email"
             type="email"
-            name="email"
-            required
+            { ...register("email", {
+              setValueAs: (value)=> value.trim(),
+              required: "O e-mail é obrigatório",
+            }) }
           />
         </div>
 
@@ -48,14 +53,15 @@ export default function RegisterForm() {
           <input 
             className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
             placeholder="Digite sua senha"
-            type="password"
-            name="password"
-            required
+            { ...register("password", {
+              required: "A senha é obrigatória",
+              minLength: { value: 3, message: "A senha precisa ter pelo menos 3 caracteres" }
+            }) }
           />
         </div>
 
         <button className="w-full py-3 mt-1 text-sm sm:text-base rounded-md text-white bg-brand">
-          {isLoading ? "Carregando" : "Criar conta"}
+          { isSubmitting ? "Carregando" : "Criar conta" }
         </button>
 
       </form>
