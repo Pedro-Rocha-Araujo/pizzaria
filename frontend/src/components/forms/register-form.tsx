@@ -3,6 +3,9 @@
 import Link from "next/link"
 import { useForm } from "react-hook-form"
 import { FormRegister, registerAction } from "@/actions/auth"
+import { useRouter } from "next/navigation"
+import { toast } from "react-toastify" 
+import { isAxiosError } from "axios"
 import ErrorMessage from "../ErrorMessage"
 
 export default function RegisterForm() {
@@ -10,18 +13,28 @@ export default function RegisterForm() {
     register, handleSubmit, formState: { isSubmitting, errors }
   } = useForm<FormRegister>()
 
+  const router = useRouter()
+
+  async function handleRegister(data: FormRegister) {
+    try {
+      await registerAction(data)
+      router.push("/auth/login")
+    } catch(error) {
+      if (isAxiosError(error)) {
+        toast.error("Erro ao realizar cadastro")
+      } else {
+        toast.error("Erro inesperado.")
+      }
+    }
+  }
+
   return (
     <div  
-      className="
-        w-full max-w-2xl  py-1
-        flex-col items-center 
-        border border-border-inputs rounded-lg
-        bg-background-card"
-    >
+      className="w-full max-w-2xl py-1 flex-col items-center border border-border-inputs rounded-lg bg-background-card">
       <h1 className="text-center font-bold text-4xl 1sm:text-5xl pt-10 pb-2 text-brand">
         Pizzaria
       </h1>
-      <form onSubmit={handleSubmit(registerAction)} className="w-full space-y-3 py-2 px-3">
+      <form onSubmit={handleSubmit(handleRegister)} className="w-full space-y-3 py-2 px-3">
 
         <div className="grid space-y-1">
           <label className="text-white text-sm sm:text-base">Nome completo</label>

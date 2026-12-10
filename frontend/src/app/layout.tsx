@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from "next"
+import { ToastContainer } from "react-toastify"
+import "./globals.css"
 
 export const metadata: Metadata = {
   title: "Pizzaria",
@@ -11,6 +12,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR">
       <body>
         {children}
+        <ToastContainer 
+          theme="colored"
+          autoClose={1000}
+          position="top-right"
+        />
       </body>
     </html>
   );

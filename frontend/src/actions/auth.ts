@@ -1,4 +1,4 @@
-'use server'
+'use client'
 
 import axios from "axios"
 
@@ -8,7 +8,22 @@ export interface FormRegister {
   password: string
 }
 
+const authApi = axios.create({
+  baseURL: "http://localhost:4000/users",
+  timeout: 5000,
+})
+
+
 export async function registerAction(data: FormRegister) {
   const { name, email, password } = data
-  console.log(name, email, password)
+  try {
+    const response = await authApi.post("/register", {
+      name: name, 
+      email: email, 
+      password: password
+    })
+    return response.data
+  } catch(error) {
+    throw error
+  }
 }
