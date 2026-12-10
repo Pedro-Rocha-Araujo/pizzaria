@@ -18,7 +18,7 @@ export default function RegisterForm() {
   async function handleRegister(data: FormRegister) {
     try {
       await registerAction(data)
-      router.push("/auth/login")
+      router.replace("/auth/login")
     } catch(error) {
       if (isAxiosError(error)) {
         toast.error("Erro ao realizar cadastro")
