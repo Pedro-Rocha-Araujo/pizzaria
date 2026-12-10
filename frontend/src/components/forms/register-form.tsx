@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useForm } from "react-hook-form"
 import { FormRegister, registerAction } from "@/actions/auth"
+import ErrorMessage from "../ErrorMessage"
 
 export default function RegisterForm() {
   const { 
@@ -33,6 +34,11 @@ export default function RegisterForm() {
               minLength: { value: 3, message: "O nome precisa ter pelo menos 3 caracteres" }
             }) }
           />
+          { errors.name && (
+            <ErrorMessage 
+              message={ errors.name.message }
+            />
+          ) }
         </div>
 
         <div className="grid space-y-1">
@@ -46,6 +52,11 @@ export default function RegisterForm() {
               required: "O e-mail é obrigatório",
             }) }
           />
+          { errors.email && (
+            <ErrorMessage 
+              message={ errors.email.message }
+            />
+          ) }
         </div>
 
         <div className="grid space-y-1">
@@ -58,6 +69,11 @@ export default function RegisterForm() {
               minLength: { value: 3, message: "A senha precisa ter pelo menos 3 caracteres" }
             }) }
           />
+          { errors.password && (
+            <ErrorMessage 
+              message={ errors.password.message }
+            />
+          ) }
         </div>
 
         <button className="w-full py-3 mt-1 text-sm sm:text-base rounded-md text-white bg-brand">
