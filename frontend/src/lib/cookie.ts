@@ -1,10 +1,15 @@
 import { cookies } from "next/headers"
+import { redirect } from "next/navigation"
 
 const COOKIE_NAME = "token"
 
 export async function getToken():Promise<string | undefined> {
   const allCookies = await cookies()
-  return allCookies.get(COOKIE_NAME)?.value
+  const token = allCookies.get(COOKIE_NAME)?.value
+  if(!token) {
+    return redirect("/auth/login")
+  }
+  return token
 }
 
 export async function setToken(token: string) {

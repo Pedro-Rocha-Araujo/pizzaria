@@ -1,7 +1,7 @@
 'use server'
 
 import axios from "axios"
-import { getToken, setToken } from "@/lib/cookie"
+import { getToken, setToken, deleteToken } from "@/lib/cookie"
 import { redirect } from "next/navigation"
 
 export interface FormRegister {
@@ -81,4 +81,8 @@ export async function requireAdmin(): Promise<UserInterface> {
     redirect("/access-denied")
   }
   return user
+}
+
+export async function signOut() {
+  await deleteToken()
 }

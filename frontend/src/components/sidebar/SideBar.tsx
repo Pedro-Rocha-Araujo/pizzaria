@@ -1,6 +1,7 @@
 'use client'
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { signOut } from "@/actions/auth"
 
 interface SideBarProps {
   name: string
@@ -28,14 +29,14 @@ export default function SideBar({name}: SideBarProps) {
   const pathname = usePathname()
 
   return (
-    <nav className="hidden lg:block px-2 bg-background-card">
+    <nav className="hidden lg:block relative bg-background-card">
 
-      <div className="mt-4 py-4 px-6">
+      <div className="mt-4 py-4 px-8">
         <h1 className="text-brand text-2xl font-bold text-center mb-1">Pizzaria</h1>
         <span className="text-gray-200">{name}</span>
       </div>
 
-      <hr className="text-gray-400 w-full" />
+      <hr className="text-gray-500 w-full" />
 
       <div className="flex flex-col gap-2 py-4 px-2">
           { links.map((link)=> {
@@ -47,6 +48,12 @@ export default function SideBar({name}: SideBarProps) {
             )
           }) }
 
+      </div>
+
+      <div className="text-white border-t w-full border-gray-500 p-4 absolute bottom-0">
+        <button onClick={()=>signOut()}>
+          <i className="fa-solid fa-right-from-bracket p-2"></i> Sair
+        </button>
       </div>
     </nav>
   )
