@@ -7,11 +7,15 @@ export default function AccessDenied() {
   return (
     <div className="min-h-dvh bg-background w-full flex flex-col items-center justify-center gap-4">
 
-      <h1 className="text-white text-2xl sm:text-3xl md:text-4xl font-bold text-center">
-        Acesso restrito para ADMINS!
+      <h1 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold text-center">
+        <i className="fa-solid fa-triangle-exclamation"></i> Erro!
       </h1>
 
-      <button onClick={()=>router.replace("/private/dashboard")} className="bg-white py-3 px-6 rounded-3xl text-xs sm:text-sm md:text-xl">
+      <span className="text-white text-xl sm:text-2xl md:text-3xl text-center">
+        Restrito para ADMINS
+      </span>
+
+      <button onClick={()=>router.replace("/private/dashboard")} className="bg-white py-3 px-8 rounded-3xl text-xs sm:text-sm md:text-lg">
         Voltar para a Dashboard
       </button>
 
