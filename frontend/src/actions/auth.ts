@@ -58,7 +58,7 @@ export async function loginAction(data: FormLogin) {
 export async function getProfile() {
   const token = await getToken()
   if(!token) {
-    throw new Error("Token não informado")
+    redirect("/auth/login")
   }
   try {
     const response = await authApi.get("/details", {

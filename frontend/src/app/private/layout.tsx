@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/actions/auth"
 import SideBar from "@/components/sidebar/SideBar"
+import MobileSideBar from "@/components/sidebar/MobileSideBar"
 
 export default async function DashboardLayout({
   children
@@ -12,7 +13,15 @@ export default async function DashboardLayout({
       <SideBar 
         name={user.name}
       />
-      {children}
+      <div className="flex flex-col w-full">
+        <MobileSideBar 
+        />
+        <main>
+          <div className="px-2 py-8">
+            {children}
+          </div>
+        </main>
+      </div>
     </div>
   )
 }

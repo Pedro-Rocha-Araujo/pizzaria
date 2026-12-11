@@ -10,6 +10,10 @@
   --breakpoint-1sm: 400px
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
 }
