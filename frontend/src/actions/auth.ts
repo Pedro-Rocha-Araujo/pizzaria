@@ -2,6 +2,7 @@
 
 import axios from "axios"
 import { getToken, setToken } from "@/lib/cookie"
+import { redirect } from "next/navigation"
 
 export interface FormRegister {
   name: string,
@@ -14,11 +15,17 @@ export interface FormLogin {
   password: string
 }
 
+export interface UserInterface {
+  id: string,
+  name: string,
+  email: string,
+  role: "ADMIN" | "STAFF"
+}
+
 const authApi = axios.create({
   baseURL: "http://localhost:4000/users",
   timeout: 5000,
 })
-
 
 export async function registerAction(data: FormRegister) {
   const { name, email, password } = data
@@ -51,12 +58,27 @@ export async function loginAction(data: FormLogin) {
 export async function getProfile() {
   const token = await getToken()
   if(!token) {
-    return 
+    throw new Error("Token não informado")
   }
-  const response = await authApi.get("/details", {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
-  })
-  return response.data
+  try {
+    const response = await authApi.get("/details", {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+    return response.data
+  } catch {
+    throw new Error
+  }
+}
+
+export async function requireAdmin(): Promise<UserInterface> {
+  const user = await getProfile()
+  if(!user) {
+    redirect("/auth/login")
+  }
+  if(user.role !== "ADMIN") {
+    redirect("/access-denied")
+  }
+  return user
 }
