@@ -9,14 +9,21 @@ export default async function Categories() {
   return (
     <div>
 
-      <div className="mb-3 grid">
-        <h1 className="text-white text-3xl sm:text-4xl font-bold text-center lg:text-left">
-          Categorias
-        </h1>
-        <span className="text-gray-300 text-center text:md sm:text-lg lg:text-left">
-          Gerencie as categorias
-        </span>
-      </div>
+      <header className="max-w-md mx-auto sm:max-w-none mb-3 flex items-center justify-center lg:justify-between">
+        <div>
+          <h1 className="text-white text-3xl sm:text-4xl text-center lg:text-left">
+            Categorias
+          </h1>
+          <span className="text-gray-300 text-center text:md sm:text-lg lg:text-left">
+            Gerencie as categorias
+          </span>
+        </div>
+        <div className="mx-6">
+          <button className="hidden lg:block text-lg text-background bg-white py-2 px-4 rounded-2xl">
+            <i className="fa-solid fa-circle-plus"></i> Nova categoria
+          </button>
+        </div>
+      </header>
 
       <div className="w-full max-w-md sm:max-w-none mx-auto grid sm:grid-cols-2 xl:grid-cols-3 gap-2">
         { categories.data.lengh === 0 ? (
@@ -34,6 +41,12 @@ export default async function Categories() {
             )
           })
         ) }
+        <div className=" cursor-pointer lg:hidden bg-green-900 w-full px-4 py-6 border border-border-inputs rounded-lg">
+          <h2 className="text-white text-lg md:text-xl font-semibold">
+            <i className="fa-solid fa-circle-plus"></i> Nova categoria
+          </h2>
+          <span className="text-gray-300 text-xs md:text-sm">Adicione uma nova categoria</span>
+        </div>
       </div>
 
     </div>
