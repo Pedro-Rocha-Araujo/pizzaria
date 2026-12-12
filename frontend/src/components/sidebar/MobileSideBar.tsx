@@ -15,7 +15,7 @@ const links = [
   },
     {
     icon: "fa-solid fa-tag",
-    path: "/private/dashboard/caterories",
+    path: "/private/dashboard/categories",
     text: "Categorias"
   }
 ]

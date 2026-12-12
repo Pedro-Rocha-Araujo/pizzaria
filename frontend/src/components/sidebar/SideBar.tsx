@@ -20,7 +20,7 @@ const links = [
   },
     {
     icon: "fa-solid fa-tag",
-    path: "/private/dashboard/caterories",
+    path: "/private/dashboard/categories",
     text: "Categorias"
   }
 ]
@@ -31,9 +31,9 @@ export default function SideBar({name}: SideBarProps) {
   return (
     <nav className="hidden w-70 lg:block relative bg-background-card border-r border-gray-500 m-gray-500">
 
-      <div className="mt-4 py-4 px-8">
+      <div className="mt-4 py-4 px-2 grid">
         <h1 className="text-brand text-3xl font-bold text-center mb-1">Pizzaria</h1>
-        <span className="text-gray-300">{name}</span>
+        <span className="text-gray-300 text-center">{name}</span>
       </div>
 
       <hr className="text-gray-600 w-full" />
@@ -41,7 +41,7 @@ export default function SideBar({name}: SideBarProps) {
       <div className="flex flex-col gap-2 py-4 px-2">
           { links.map((link)=> {
             return (
-              <div key={link.text} className={link.path === pathname ? "text-white flex gap-2 items-center bg-brand py-1 px-4 rounded-md" : "text-white flex gap-2 items-center py-1 px-4 rounded-md"}>
+              <div key={link.text} className={link.path === pathname ? "text-background flex gap-2 items-center bg-brand py-1 px-4 rounded-md" : "text-white flex gap-2 items-center py-1 px-4 rounded-md"}>
                 <i className={link.icon}></i>
                 <Link href={link.path}>{link.text}</Link>
               </div>

@@ -68,7 +68,7 @@ export async function getProfile() {
     })
     return response.data
   } catch {
-    throw new Error
+    return
   }
 }
 

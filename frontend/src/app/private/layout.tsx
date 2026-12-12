@@ -17,7 +17,7 @@ export default async function DashboardLayout({
         <MobileSideBar 
         />
         <main>
-          <div className="px-2 py-8">
+          <div className="px-2 py-2 lg:py-8">
             {children}
           </div>
         </main>
