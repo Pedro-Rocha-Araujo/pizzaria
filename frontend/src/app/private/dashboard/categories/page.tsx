@@ -2,6 +2,7 @@ import { getCategories } from "@/actions/categories"
 import CardCategory from "@/components/cards/CardCategory"
 import { CategoryInterface } from "@/lib/interfaces"
 import ErrorMessage from "@/components/ErrorMessage"
+import NewCategory from "@/components/forms/new-category-form"
 
 export default async function Categories() {
   const categories = await getCategories()
@@ -19,9 +20,11 @@ export default async function Categories() {
           </span>
         </div>
         <div className="mx-6">
-          <button className="hidden lg:block text-lg text-background bg-white py-2 px-4 rounded-2xl">
-            <i className="fa-solid fa-circle-plus"></i> Nova categoria
-          </button>
+          <NewCategory>
+            <button className="hidden lg:block text-lg text-background bg-white py-2 px-4 rounded-2xl">
+              <i className="fa-solid fa-circle-plus"></i> Nova categoria
+            </button>
+          </NewCategory>
         </div>
       </header>
 

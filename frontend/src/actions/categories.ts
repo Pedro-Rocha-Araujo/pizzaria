@@ -1,3 +1,5 @@
+'use server'
+
 import axios from "axios"
 import { getToken } from "@/lib/cookie"
 
@@ -8,7 +10,7 @@ const categoriesApi = axios.create({
 
 export async function getCategories() {
   const token = await getToken()
-  console.log(token)
+ 
   const categories = await categoriesApi.get("/", {
     headers: {
       Authorization: `Bearer ${token}`

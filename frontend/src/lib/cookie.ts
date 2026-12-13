@@ -1,3 +1,5 @@
+'use server'
+
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 
@@ -20,7 +22,6 @@ export async function setToken(token: string) {
     path: "/",
     sameSite: true,
     secure: process.env.NODE_ENV === "production",
-    value: token
   })
 }
 
