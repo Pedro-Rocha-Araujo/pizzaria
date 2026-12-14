@@ -1,4 +1,5 @@
 import "./list-product-item.css"
+import { formatCurrency } from "@/lib/currency" 
 
 interface CardProductProps {
   banner: string,
@@ -21,7 +22,7 @@ export function CardProduct({ banner, name, price, category, description }: Card
         {name}
       </td>
       <td className="border-b border-border-inputs" data-label="PREÇO:">
-        R$ {price}
+        {formatCurrency(price)}
       </td>
       <td className="border-b border-border-inputs" data-label="CATEGORIA:">
         {category}
