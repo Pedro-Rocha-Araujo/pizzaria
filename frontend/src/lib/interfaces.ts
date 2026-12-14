@@ -1,7 +1,14 @@
-
-
 export interface CategoryInterface {
   id: string,
   name: string,
   createdAt: Date
+}
+
+export interface ProductInterface {
+  id: string,
+  name: string,
+  price: number,
+  description: string,
+  banner: string,
+  disabled: boolean
 }

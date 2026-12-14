@@ -21,7 +21,7 @@ export default async function Categories() {
         </div>
         <div className="mx-6">
           <NewCategory>
-            <button className="hidden lg:block text-lg text-background bg-white py-2 px-4 rounded-2xl">
+            <button className="hidden lg:block text-lg font-medium text-background bg-brand py-1.5 px-4 rounded-3xl">
               <i className="fa-solid fa-circle-plus"></i> Nova categoria
             </button>
           </NewCategory>
