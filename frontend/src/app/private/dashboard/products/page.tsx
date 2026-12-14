@@ -63,7 +63,12 @@ export default async function Products() {
             </tbody>
           </table> 
         </div>
-      ) }
+        ) }
+        <NewProduct>
+          <button className="block w-full lg:hidden mt-2 text-lg font-medium text-background bg-brand py-1.5 px-4 rounded-3xl">
+            <i className="fa-solid fa-circle-plus"></i> Novo produto
+          </button>
+        </NewProduct>
     </div>
   )
 }
