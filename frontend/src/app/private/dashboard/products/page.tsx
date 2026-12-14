@@ -6,7 +6,7 @@ import ErrorMessage from "@/components/ErrorMessage"
 import { CardProduct } from "@/components/list-items/ListProductItem"
 
 export default async function Products() {
-  const products = []
+  const products = await getProducts()
   return (
     <div>
      <header className="max-w-md mx-auto sm:max-w-none mb-3 lg:flex items-center lg:justify-between">
@@ -25,7 +25,7 @@ export default async function Products() {
         </div>
       </header>
 
-        { products.length === 0 ? (
+        { products.data.length === 0 ? (
           <div className="text-center lg:text-left">
             <ErrorMessage 
               message="Nenhum produto encontrado"
@@ -45,7 +45,18 @@ export default async function Products() {
               </tr>
             </thead>
             <tbody className="grid gap-1 sm:table-header-group">
-              <CardProduct />
+              {products.data.map((product: ProductInterface)=> {
+                return (
+                  <CardProduct 
+                    key={product.id}
+                    banner={product.banner}
+                    name={product.name}
+                    price={product.price}
+                    category={product.category.name}
+                    description={product.description}
+                  />
+                )
+              })}
             </tbody>
           </table> 
         </div>

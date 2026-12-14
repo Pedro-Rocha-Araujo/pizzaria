@@ -10,5 +10,6 @@ export interface ProductInterface {
   price: number,
   description: string,
   banner: string,
+  category: CategoryInterface,
   disabled: boolean
 }
