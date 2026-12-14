@@ -10,12 +10,12 @@ export default async function Categories() {
   return (
     <div>
 
-      <header className="max-w-md mx-auto sm:max-w-none mb-3 flex items-center justify-center lg:justify-between">
-        <div>
-          <h1 className="text-white text-3xl sm:text-4xl text-center lg:text-left">
+      <header className="max-w-md mx-auto sm:max-w-none mb-3 lg:flex items-center justify-center lg:justify-between">
+        <div className="text-center">
+          <h1 className="text-white text-3xl sm:text-4xl lg:text-left">
             Categorias
           </h1>
-          <span className="text-gray-300 text-center text:md sm:text-lg lg:text-left">
+          <span className="text-gray-300 text:md sm:text-lg lg:text-left">
             Gerencie as categorias
           </span>
         </div>

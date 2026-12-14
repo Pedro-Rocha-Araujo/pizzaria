@@ -1,5 +1,5 @@
 import { ProductInterface } from "@/lib/interfaces"
-import "./card-product.css"
+import "./list-product-item.css"
 
 export function CardProduct() {
   return (
