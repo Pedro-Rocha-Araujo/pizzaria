@@ -27,7 +27,7 @@ export function CardProduct({ banner, name, price, category, description }: Card
       <td className="border-b border-border-inputs" data-label="CATEGORIA:">
         {category}
       </td>
-      <td className="hidden sm:table-cell border-b border-border-inputs sm:max-w-30 truncate" data-label="DESCRIÇÃO:">
+      <td className="hidden md:table-cell border-b border-border-inputs sm:max-w-30 truncate" data-label="DESCRIÇÃO:">
         {description}
       </td>
       <td data-label="OPÇÕES:" className="border-b border-border-inputs w-auto lg:w-25">

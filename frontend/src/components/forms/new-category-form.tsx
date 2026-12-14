@@ -54,14 +54,14 @@ export default function NewCategory({children}: NewCategoryProps) {
             </h1>
 
             <div className="grid gap-1">
-              <label className="text-lg sm:text-xl">Categoria</label>
+              <label className="text-base sm:text-lg">Categoria</label>
               <input 
-                className="text-sm sm:text-base border border-border-inputs p-2 rounded-lg"
+                className="text-sm border border-border-inputs p-2 rounded-lg"
                 type="text"
                 placeholder="Digite o nome da categoria"
                 {...register("name", {
                   setValueAs: (value)=> value.trim(),
-                  required: "Digite o nome da categoria",
+                  required: "Informe a categoria",
                   minLength: {value: 3, message: "O nome precisa ter pelo menos 3 caracteres"}
                 })}
               />
@@ -72,7 +72,7 @@ export default function NewCategory({children}: NewCategoryProps) {
               ) }
             </div>
 
-            <button className="text-sm sm:text-base bg-green-800 py-2.5 rounded-lg mt-1" type="submit">
+            <button className="text-sm sm:text-base bg-brand text-background font-semibold py-2.5 rounded-lg mt-1" type="submit">
               {isSubmitting?"Carregando":"Cadastrar"}
             </button>
 

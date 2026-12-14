@@ -11,5 +11,6 @@ export interface ProductInterface {
   description: string,
   banner: string,
   category: CategoryInterface,
+  category_id: string,
   disabled: boolean
 }

@@ -7,3 +7,11 @@ export function formatCurrency(value: number) {
   })
   return valueFormated
 }
+
+export function formatInput(value: number) {
+  const valueFormated = value.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  })
+  return valueFormated
+}

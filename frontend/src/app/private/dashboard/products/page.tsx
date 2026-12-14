@@ -4,6 +4,7 @@ import { getProducts } from "@/actions/products"
 import { ProductInterface } from "@/lib/interfaces"
 import ErrorMessage from "@/components/ErrorMessage"
 import { CardProduct } from "@/components/list-items/ListProductItem"
+import NewProduct from "@/components/forms/new-product-form"
 
 export default async function Products() {
   const products = await getProducts()
@@ -19,9 +20,11 @@ export default async function Products() {
           </span>
         </div>
         <div className="mx-6">
-          <button className="hidden lg:block text-lg font-medium text-background bg-brand py-1.5 px-4 rounded-3xl">
-            <i className="fa-solid fa-circle-plus"></i> Novo produto
-          </button>
+          <NewProduct>
+            <button className="hidden lg:block text-lg font-medium text-background bg-brand py-1.5 px-4 rounded-3xl">
+              <i className="fa-solid fa-circle-plus"></i> Novo produto
+            </button>
+          </NewProduct>
         </div>
       </header>
 
@@ -40,7 +43,7 @@ export default async function Products() {
                 <th className="p-2 pt-1">Nome</th>
                 <th className="p-2 pt-1">Preço</th>
                 <th className="p-2 pt-1">Categoria</th>
-                <th className="p-2 pt-1">Descrição</th>
+                <th className="p-2 pt-1 hidden md:table-cell">Descrição</th>
                 <th className="p-2 pt-1">Opções</th>
               </tr>
             </thead>
