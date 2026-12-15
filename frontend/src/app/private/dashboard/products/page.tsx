@@ -21,7 +21,7 @@ export default async function Products() {
         </div>
         <div className="mx-6">
           <NewProduct>
-            <button className="hidden lg:block text-lg font-medium text-background bg-brand py-1.5 px-4 rounded-3xl">
+            <button className="hidden lg:block text-base font-medium text-background bg-brand py-1.5 px-4 rounded-3xl">
               <i className="fa-solid fa-circle-plus"></i> Novo produto
             </button>
           </NewProduct>

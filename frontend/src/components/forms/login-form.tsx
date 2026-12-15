@@ -39,7 +39,7 @@ export default function LoginForm() {
         <div className="grid space-y-1">
           <label className="text-white text-sm sm:text-base">E-mail</label>
           <input 
-            className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
+            className="p-2 rounded-md text-white border border-border-inputs text-sm"
             placeholder="Digite seu email"
             type="email"
             { ...register("email", {
@@ -57,7 +57,7 @@ export default function LoginForm() {
         <div className="grid space-y-1">
           <label className="text-white text-sm sm:text-base">Senha</label>
           <input 
-            className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
+            className="p-2 rounded-md text-white border border-border-inputs text-sm"
             placeholder="Digite sua senha"
             { ...register("password", {
               required: "A senha é obrigatória",
@@ -71,13 +71,16 @@ export default function LoginForm() {
           ) }
         </div>
 
-        <button className="w-full py-3 mt-1 text-sm sm:text-base rounded-md text-white bg-brand">
+        <button 
+          className="w-full py-3 mt-1 text-sm font-semibold sm:text-base rounded-md text-background bg-brand"
+          disabled={isSubmitting}
+        >
           { isSubmitting ? "Carregando" : "Entrar" }
         </button>
 
       </form>
         <p className="text-center text-sm sm:text-base mb-3 mt-1 text-white">
-          Não possui uma conta? <Link className="text-brand font-bold" href="/auth/register">Fazer cadastro</Link>
+          Não possui uma conta? <Link className="text-brand font-semibold" href="/auth/register">Fazer cadastro</Link>
         </p>
     </div>
   )

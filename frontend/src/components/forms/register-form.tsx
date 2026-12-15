@@ -39,7 +39,7 @@ export default function RegisterForm() {
         <div className="grid space-y-1">
           <label className="text-white text-sm sm:text-base">Nome completo</label>
           <input 
-            className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
+            className="p-2 rounded-md text-white border border-border-inputs text-sm"
             placeholder="Digite seu nome"
             { ...register("name", {
               setValueAs: (value)=> value.trim(),
@@ -57,7 +57,7 @@ export default function RegisterForm() {
         <div className="grid space-y-1">
           <label className="text-white text-sm sm:text-base">E-mail</label>
           <input 
-            className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
+            className="p-2 rounded-md text-white border border-border-inputs text-sm"
             placeholder="Digite seu email"
             type="email"
             { ...register("email", {
@@ -75,7 +75,7 @@ export default function RegisterForm() {
         <div className="grid space-y-1">
           <label className="text-white text-sm sm:text-base">Senha</label>
           <input 
-            className="p-2 rounded-md text-white border border-border-inputs text-sm sm:text-base"
+            className="p-2 rounded-md text-white border border-border-inputs text-sm"
             placeholder="Digite sua senha"
             { ...register("password", {
               required: "A senha é obrigatória",
@@ -89,7 +89,10 @@ export default function RegisterForm() {
           ) }
         </div>
 
-        <button className="w-full py-3 mt-1 text-sm sm:text-base rounded-md text-white bg-brand">
+        <button 
+          className="w-full py-3 mt-1 text-sm sm:text-base font-semibold rounded-md text-background bg-brand"
+          disabled={isSubmitting}
+        >
           { isSubmitting ? "Carregando" : "Criar conta" }
         </button>
 
