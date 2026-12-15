@@ -3,6 +3,14 @@
 import axios from "axios"
 import { getToken } from "@/lib/cookie"
 
+interface NewProductProps {
+  name: string,
+  category_id: string,
+  price: number,
+  description: string,
+  banner: string
+}
+
 const productsApi = axios.create({
   baseURL: "http://localhost:4000/product",
   timeout: 5000,
@@ -16,4 +24,11 @@ export async function getProducts() {
     }
   })
   return response
+}
+
+export async function newProduct({ name, category_id, price, description, banner }: NewProductProps) {
+  const token = await getToken()
+  const formatedPrice = price
+  console.log(formatedPrice)
+  return formatedPrice
 }

@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form"
 import ErrorMessage from "../ErrorMessage"
 import { toast } from "react-toastify"
 import { ProductInterface } from "@/lib/interfaces"
+import { newProduct } from "@/actions/products"
 import { formatInput } from "@/lib/currency" 
 
 interface NewProductProps {
@@ -17,10 +18,18 @@ export default function NewProduct({children}: NewProductProps) {
   const [open, setOpen] = useState<boolean>(false)
 
   const router = useRouter()
-
+  
   const {
     register, handleSubmit, setValue, formState: { errors, isSubmitting }
   } = useForm<ProductInterface>({ defaultValues: { category_id: "", price: 0 } })
+
+  const priceRegister = register("price", {
+    required: "Informe o preço",
+    min: {
+      value: 1,
+      message: "O preço precisa ser maior que 0"
+    }
+  })
 
 
   function handlePriceChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -36,15 +45,15 @@ export default function NewProduct({children}: NewProductProps) {
     })
   }
 
-
   function handleCard() {
     setOpen(!open)
   }
 
   async function handleNewProduct(data: ProductInterface) {
-    const { name, category_id, description, banner } = data
-    console.log(name, price, category_id, description, banner)
+    const { name, category_id, price, description, banner } = data
     try { 
+      const response = await newProduct({ name, category_id, price, description, banner })
+      console.log(response)
       // setOpen(false)
       // toast.success("Categoria cadastrada")
       // router.refresh()
@@ -93,12 +102,10 @@ export default function NewProduct({children}: NewProductProps) {
               <input 
                 className="text-sm border border-border-inputs p-2 rounded-lg"
                 type="text"
+                name={priceRegister.name}
                 placeholder="Digite o preço do produto"
+                ref={priceRegister.ref}
                 value={price}
-                {...register("price", {
-                  required: "Informe o preço",
-                  min: { value: 1, message: "O preço precisa ser maior que 0" }
-                })}
                 onChange={handlePriceChange}
               />
               { errors.price && (
@@ -151,8 +158,9 @@ export default function NewProduct({children}: NewProductProps) {
                 <i className="fa-solid fa-file-arrow-up block"></i> Imagem 
                 <input 
                   type="file"
+                  accept="image/*"
                   {...register("banner", {
-                    required: "Anexe uma imagem do produto"
+                    required: "Anexe uma imagem do produto",
                   })}
                 />
               </label>
@@ -163,7 +171,7 @@ export default function NewProduct({children}: NewProductProps) {
               ) }
             </div>
 
-            <button className="text-sm sm:text-base bg-brand text-background font-semibold py-2.5 rounded-lg mt-1" type="submit">
+            <button className="text-sm sm:text-base bg-brand text-background font-semibold py-2.5 rounded-lg mt-1" type="submit" disabled={isSubmitting}>
               {isSubmitting?"Carregando":"Cadastrar"}
             </button>
 
