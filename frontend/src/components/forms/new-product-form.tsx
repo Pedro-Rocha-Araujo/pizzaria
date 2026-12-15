@@ -19,23 +19,22 @@ export default function NewProduct({children}: NewProductProps) {
   const router = useRouter()
 
   const {
-    register, handleSubmit, formState: { errors, isSubmitting }
-  } = useForm<ProductInterface>({ defaultValues: { category_id: "" } })
+    register, handleSubmit, setValue, formState: { errors, isSubmitting }
+  } = useForm<ProductInterface>({ defaultValues: { category_id: "", price: 0 } })
 
 
-  function handleValue(value: string) {
-    const numbers = value.replace(/\D/g, "")
-    if(!numbers) {
-      return ""
-    }
-    const amount = parseInt(numbers)/100
-    return formatInput(amount)
-  }
   function handlePriceChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const formated = handleValue(e.target.value)
-    setPrice(formated)
-  }
+    const numbers = e.target.value.replace(/\D/g, "")
 
+    const cents = Number(numbers || 0)
+    const amount = cents / 100
+
+    setPrice(numbers ? formatInput(amount) : "")
+
+    setValue("price", cents, {
+      shouldValidate: true
+    })
+  }
 
 
   function handleCard() {
@@ -96,8 +95,11 @@ export default function NewProduct({children}: NewProductProps) {
                 type="text"
                 placeholder="Digite o preço do produto"
                 value={price}
+                {...register("price", {
+                  required: "Informe o preço",
+                  min: { value: 1, message: "O preço precisa ser maior que 0" }
+                })}
                 onChange={handlePriceChange}
-                required
               />
               { errors.price && (
                 <ErrorMessage 
@@ -110,7 +112,7 @@ export default function NewProduct({children}: NewProductProps) {
               <label className="text-base sm:text-lg">Categoria</label>
               <select 
                 defaultValue=""
-                className="text-sm border rounded-lg border-border-inputs py-3 px-1"
+                className="text-sm border rounded-lg bg-background-card border-border-inputs py-3 px-1"
                 {...register("category_id", {
                   required: "Informe uma categoria"
                 })}
@@ -145,7 +147,7 @@ export default function NewProduct({children}: NewProductProps) {
 
             <div className="grid justify-start gap-1 mt-2 mb-1">
               <label 
-                className="py-2 px-6 text-base sm:text-lg bg-brand text-background cursor-pointer rounded-3xl">
+                className="py-2 px-6 max-w-36 text-base sm:text-lg bg-brand text-background cursor-pointer rounded-3xl">
                 <i className="fa-solid fa-file-arrow-up block"></i> Imagem 
                 <input 
                   type="file"
