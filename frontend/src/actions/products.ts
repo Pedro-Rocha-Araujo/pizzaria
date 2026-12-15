@@ -11,6 +11,10 @@ interface NewProductProps {
   banner: FileList
 }
 
+interface DeleteProductProps {
+  product_id: string
+}
+
 const productsApi = axios.create({
   baseURL: "http://localhost:4000/product",
   timeout: 5000,
@@ -35,6 +39,16 @@ export async function newProduct({ name, category_id, price, description, banner
   formData.append("description", description)
   formData.append("file", banner[0])
   const response = await productsApi.post("/", formData, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  })
+  return response.data
+}
+
+export async function deleteProduct({ product_id }: DeleteProductProps) {
+  const token = await getToken()
+  const response = await productsApi.patch(`/${product_id}`, {}, {
     headers: {
       Authorization: `Bearer ${token}`
     }

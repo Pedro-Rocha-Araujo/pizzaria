@@ -1,6 +1,9 @@
 'use client'
 
 import { useState } from "react" 
+import { deleteProduct } from "@/actions/products"
+import { useRouter } from "next/navigation"
+import { toast } from "react-toastify"
 
 interface NewProductProps {
   children: React.ReactNode,
@@ -11,12 +14,26 @@ interface NewProductProps {
 
 export default function DeleteProductCard(
   {children, product_id, product_name, product_banner}: NewProductProps
-) {
+) {  
   const [open, setOpen] = useState<boolean>(false)
+
+  const router = useRouter()
 
   function handleCard() {
     setOpen(!open)
   }
+
+  async function handleDeleteProduct() {
+    try {
+      await deleteProduct({ product_id })
+      handleCard()
+      toast.success("Produto deletaado")
+      router.refresh()
+    } catch {
+      toast.error("Erro ao deletar")
+    }
+  }
+
   return (
     <div>
       <div onClick={handleCard}>
@@ -43,9 +60,10 @@ export default function DeleteProductCard(
 
 
             <button 
+              onClick={handleDeleteProduct}
               type="button"
               className="bg-red-800 py-2.5 rounded-lg">
-              Ecluir 
+              Excluir 
             </button>
             
             <button className="absolute top-6 right-3" type="button" onClick={handleCard}>
