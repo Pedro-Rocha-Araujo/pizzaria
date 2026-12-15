@@ -5,15 +5,16 @@ import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import ErrorMessage from "../ErrorMessage"
 import { toast } from "react-toastify"
-import { ProductInterface } from "@/lib/interfaces"
+import { CategoryInterface, ProductInterface } from "@/lib/interfaces"
 import { newProduct } from "@/actions/products"
 import { formatInput } from "@/lib/currency" 
 
 interface NewProductProps {
-  children: React.ReactNode
+  children: React.ReactNode,
+  categories: CategoryInterface[]
 }
 
-export default function NewProduct({children}: NewProductProps) {
+export default function NewProduct({children, categories}: NewProductProps) {
   const [price, setPrice] = useState("")
   const [open, setOpen] = useState<boolean>(false)
 
@@ -24,7 +25,6 @@ export default function NewProduct({children}: NewProductProps) {
   } = useForm<ProductInterface>({ defaultValues: { category_id: "", price: 0 } })
   const banner = watch("banner")
   const bannerName = banner?.[0]?.name
-  console.log(bannerName)
 
   const priceRegister = register("price", {
     required: "Informe o preço",
@@ -54,7 +54,6 @@ export default function NewProduct({children}: NewProductProps) {
 
   async function handleNewProduct(data: ProductInterface) {
     const { name, category_id, price, description, banner } = data
-    console.log(banner[0])
     try { 
       const response = await newProduct({ name, category_id, price, description, banner })
       console.log(response)
@@ -129,7 +128,11 @@ export default function NewProduct({children}: NewProductProps) {
                 })}
               >
                 <option value="" disabled>Selecione a categoria</option>
-                <option value="pizza">Pizza</option>
+                {categories.map((category: CategoryInterface)=> {
+                  return (
+                    <option key={category.id} value={category.id}>{category.name}</option>
+                  )
+                })}
               </select>
               { errors.category_id && (
                 <ErrorMessage 

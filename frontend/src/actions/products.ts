@@ -28,7 +28,10 @@ export async function getProducts() {
 
 export async function newProduct({ name, category_id, price, description, banner }: NewProductProps) {
   const token = await getToken()
-  const formatedPrice = price
-  console.log(formatedPrice)
-  return formatedPrice
+  const formData = new FormData()
+  formData.append("name", name)
+  formData.append("category_id", category_id)
+  formData.append("price", String(price))
+  formData.append("description", description)
+  formData.append("banner", banner[0])
 }

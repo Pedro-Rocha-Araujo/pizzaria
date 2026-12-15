@@ -14,3 +14,14 @@ export interface ProductInterface {
   category_id: string,
   disabled: boolean
 }
+
+export interface ListProductInterface {
+  id: string,
+  name: string,
+  price: number,
+  description: string,
+  banner: string,
+  category: CategoryInterface,
+  category_id: string,
+  disabled: boolean
+}

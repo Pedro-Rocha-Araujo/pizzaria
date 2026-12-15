@@ -1,13 +1,15 @@
 'use server'
 
 import { getProducts } from "@/actions/products"
-import { ProductInterface } from "@/lib/interfaces"
+import { getCategories } from "@/actions/categories"
+import { ListProductInterface } from "@/lib/interfaces"
 import ErrorMessage from "@/components/ErrorMessage"
 import { CardProduct } from "@/components/list-items/ListProductItem"
 import NewProduct from "@/components/forms/new-product-form"
 
 export default async function Products() {
   const products = await getProducts()
+  const categories = await getCategories()
   return (
     <div>
      <header className="max-w-md mx-auto sm:max-w-none mb-3 lg:flex items-center lg:justify-between">
@@ -20,7 +22,9 @@ export default async function Products() {
           </span>
         </div>
         <div className="mx-6">
-          <NewProduct>
+          <NewProduct
+            categories={categories.data}
+          >
             <button className="hidden lg:block text-base font-medium text-background bg-brand py-1.5 px-4 rounded-3xl">
               <i className="fa-solid fa-circle-plus"></i> Novo produto
             </button>
@@ -48,7 +52,7 @@ export default async function Products() {
               </tr>
             </thead>
             <tbody className="grid gap-1 sm:table-header-group">
-              {products.data.map((product: ProductInterface)=> {
+              {products.data.map((product: ListProductInterface)=> {
                 return (
                   <CardProduct 
                     key={product.id}
@@ -64,7 +68,9 @@ export default async function Products() {
           </table> 
         </div>
         ) }
-        <NewProduct>
+        <NewProduct
+          categories={categories.data}
+        >
           <button className="block w-full lg:hidden mt-2 text-lg font-medium text-background bg-brand py-1.5 px-4 rounded-3xl">
             <i className="fa-solid fa-circle-plus"></i> Novo produto
           </button>
