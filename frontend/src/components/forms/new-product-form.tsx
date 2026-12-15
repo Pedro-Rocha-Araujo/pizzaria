@@ -20,8 +20,11 @@ export default function NewProduct({children}: NewProductProps) {
   const router = useRouter()
   
   const {
-    register, handleSubmit, setValue, formState: { errors, isSubmitting }
+    register, handleSubmit, setValue, watch, formState: { errors, isSubmitting }
   } = useForm<ProductInterface>({ defaultValues: { category_id: "", price: 0 } })
+  const banner = watch("banner")
+  const bannerName = banner?.[0]?.name
+  console.log(bannerName)
 
   const priceRegister = register("price", {
     required: "Informe o preço",
@@ -51,6 +54,7 @@ export default function NewProduct({children}: NewProductProps) {
 
   async function handleNewProduct(data: ProductInterface) {
     const { name, category_id, price, description, banner } = data
+    console.log(banner[0])
     try { 
       const response = await newProduct({ name, category_id, price, description, banner })
       console.log(response)
@@ -154,8 +158,8 @@ export default function NewProduct({children}: NewProductProps) {
 
             <div className="grid justify-start gap-1 mt-2 mb-1">
               <label 
-                className="py-2 px-6 max-w-36 text-base sm:text-lg bg-brand text-background cursor-pointer rounded-3xl">
-                <i className="fa-solid fa-file-arrow-up block"></i> Imagem 
+                className="py-2 w-fit px-6 text-base sm:text-base bg-brand text-background cursor-pointer rounded-3xl">
+                <i className="fa-solid fa-file-arrow-up block"></i> {bannerName?bannerName:"Imagem"} 
                 <input 
                   type="file"
                   accept="image/*"

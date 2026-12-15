@@ -9,7 +9,7 @@ export interface ProductInterface {
   name: string,
   price: number,
   description: string,
-  banner: string,
+  banner: FileList,
   category: CategoryInterface,
   category_id: string,
   disabled: boolean

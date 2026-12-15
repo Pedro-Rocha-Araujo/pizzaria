@@ -8,7 +8,7 @@ interface NewProductProps {
   category_id: string,
   price: number,
   description: string,
-  banner: string
+  banner: FileList
 }
 
 const productsApi = axios.create({
