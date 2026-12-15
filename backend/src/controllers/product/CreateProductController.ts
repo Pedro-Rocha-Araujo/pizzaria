@@ -5,6 +5,7 @@ export class CreateProductController {
   async handle(request: Request, response: Response) {
     const { name, price, description, category_id } = request.body
     const { file } = request
+
     if(!file) {
       throw new Error("Imagem não enviada")
     }

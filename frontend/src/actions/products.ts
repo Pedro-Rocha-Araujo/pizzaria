@@ -33,5 +33,11 @@ export async function newProduct({ name, category_id, price, description, banner
   formData.append("category_id", category_id)
   formData.append("price", String(price))
   formData.append("description", description)
-  formData.append("banner", banner[0])
+  formData.append("file", banner[0])
+  const response = await productsApi.post("/", formData, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  })
+  return response.data
 }

@@ -57,9 +57,9 @@ export default function NewProduct({children, categories}: NewProductProps) {
     try { 
       const response = await newProduct({ name, category_id, price, description, banner })
       console.log(response)
-      // setOpen(false)
-      // toast.success("Categoria cadastrada")
-      // router.refresh()
+      setOpen(false)
+      toast.success("Categoria cadastrada")
+      router.refresh()
     } catch {
       toast.error("Erro no cadastro")
     }
