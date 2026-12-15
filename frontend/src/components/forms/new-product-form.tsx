@@ -21,7 +21,7 @@ export default function NewProduct({children, categories}: NewProductProps) {
   const router = useRouter()
   
   const {
-    register, handleSubmit, setValue, watch, formState: { errors, isSubmitting }
+    register, handleSubmit, setValue, reset, watch, formState: { errors, isSubmitting }
   } = useForm<ProductInterface>({ defaultValues: { category_id: "", price: 0 } })
   const banner = watch("banner")
   const bannerName = banner?.[0]?.name
@@ -55,8 +55,8 @@ export default function NewProduct({children, categories}: NewProductProps) {
   async function handleNewProduct(data: ProductInterface) {
     const { name, category_id, price, description, banner } = data
     try { 
-      const response = await newProduct({ name, category_id, price, description, banner })
-      console.log(response)
+      await newProduct({ name, category_id, price, description, banner })
+      reset()
       setOpen(false)
       toast.success("Categoria cadastrada")
       router.refresh()

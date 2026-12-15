@@ -56,6 +56,7 @@ export default async function Products() {
                 return (
                   <CardProduct 
                     key={product.id}
+                    id={product.id}
                     banner={product.banner}
                     name={product.name}
                     price={product.price}
