@@ -2,6 +2,7 @@
 
 import axios from "axios"
 import { getToken } from "@/lib/cookie"
+import { AxiosError } from "axios"
 
 interface NewProductProps {
   name: string,
@@ -47,11 +48,27 @@ export async function newProduct({ name, category_id, price, description, banner
 }
 
 export async function deleteProduct({ product_id }: DeleteProductProps) {
-  const token = await getToken()
-  const response = await productsApi.patch(`/${product_id}`, {}, {
-    headers: {
-      Authorization: `Bearer ${token}`
+  try {
+    const token = await getToken()
+    const response = await productsApi.patch(`/${product_id}`, {}, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+    return {
+      success: true,
+      data: response.data
     }
-  })
-  return response.data
+  } catch(error) {
+    if(error instanceof AxiosError) {
+      return {
+        success: false,
+        message: error.response?.data.message || "Erro ao deletar produto"
+      }
+    }
+    return {
+      success: false,
+      message: "Erro ao deletar produto"
+    }
+  }
 }

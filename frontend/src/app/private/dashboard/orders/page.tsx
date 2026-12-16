@@ -1,4 +1,4 @@
-
+import CardOrder from "@/components/cards/CardOrder"
 
 export default function Orders() {
   return (
@@ -12,6 +12,7 @@ export default function Orders() {
             Gerencie os pedidos
           </span>
         </div>
+
         {/* <div className="mx-6">
           <NewCategory>
             <button className="hidden lg:block text-lg font-medium text-background bg-brand py-1.5 px-4 rounded-3xl">
@@ -20,6 +21,13 @@ export default function Orders() {
           </NewCategory>
         </div> */}
       </header>
+
+      <div className="w-full max-w-2xl lg:max-w-none mx-auto grid xl:grid-cols-3 gap-2">
+
+          <CardOrder 
+          />
+
+      </div>
     </div>
   )
 }

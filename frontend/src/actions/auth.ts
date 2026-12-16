@@ -3,7 +3,6 @@
 import axios, { AxiosError } from "axios"
 import { getToken, setToken, deleteToken } from "@/lib/cookie"
 import { redirect } from "next/navigation"
-import { isAxiosError } from "axios"
 
 export interface FormRegister {
   name: string,
@@ -67,7 +66,7 @@ export async function loginAction(data: FormLogin) {
       data: response.data
     }
   } catch(error) {
-    if (isAxiosError(error)) {
+    if (error instanceof AxiosError) {
       return {
         success: false,
         message: error.response?.data?.message || "Erro ao fazer login"
