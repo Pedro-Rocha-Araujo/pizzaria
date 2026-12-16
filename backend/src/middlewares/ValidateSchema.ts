@@ -10,19 +10,17 @@ export function validateSchema(schema: ZodType) {
         params: request.params
       })
       return next()
-    } catch(erro) {
-      if(erro instanceof ZodError) {
+    } catch(error) {
+      if(error instanceof ZodError) {
         return response.status(400).json({ 
-          error: "Erro na validação",
-          details: erro.issues.map(issue=>({
+          message: "Erro na validação",
+          details: error.issues.map(issue=>({
             field: issue.path.slice(1).join("."),
             message: issue.message
           }))
         })
       }
+      return next(error)
     }
-    return response.status(500).json({
-      Message: "Erro no servidor"
-    })
   }
 }

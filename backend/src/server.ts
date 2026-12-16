@@ -17,14 +17,15 @@ app.use(categoryRouter)
 app.use(productRouter)
 app.use(orderRouter)
 
-app.use((error: Error, _request: Request, response: Response, next: NextFunction)=> {
+app.use((error: Error, _request: Request, response: Response, _next: NextFunction)=> {
   if(error instanceof ApiError) {
     return response.status(error.statusCode).json({
-      error: error.message
+      message: error.message
     })
   }
+  console.log(error)
   return response.status(500).json({
-    error: "Erro no servidor"
+    message: "Erro no servidor"
   })
 })
 
