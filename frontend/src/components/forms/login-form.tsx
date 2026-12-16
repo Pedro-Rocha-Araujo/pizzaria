@@ -22,7 +22,7 @@ export default function LoginForm() {
         toast.error(response.message)
         return
       }
-      router.replace("/private/dashboard")
+      router.replace("/private/dashboard/orders")
     } catch(error) {
       toast.error("Erro inesperado")
     }

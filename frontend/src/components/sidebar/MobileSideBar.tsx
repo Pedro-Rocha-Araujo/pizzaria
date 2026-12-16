@@ -5,7 +5,7 @@ import Link from "next/link"
 const links = [
   {
     icon: "fa-solid fa-cart-shopping",
-    path: "/private/dashboard",
+    path: "/private/dashboard/orders",
     text: "Pedidos"
   },
   {
@@ -30,7 +30,7 @@ export default function MobileSideBar() {
           return (
             <div key={link.text} className="text-white flex gap-2 items-center py-2 px-2 1sm:px-4 rounded-md">
               <i className={link.icon}></i>
-              <Link className="text-sm 1sm:text-lg" href={link.path}>{link.text}</Link>
+              <Link className="text-sm 1sm:text-base" href={link.path}>{link.text}</Link>
             </div>
           )
         }) }
