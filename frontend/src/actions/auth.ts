@@ -1,6 +1,6 @@
 'use server'
 
-import axios from "axios"
+import axios, { AxiosError } from "axios"
 import { getToken, setToken, deleteToken } from "@/lib/cookie"
 import { redirect } from "next/navigation"
 import { isAxiosError } from "axios"
@@ -36,9 +36,21 @@ export async function registerAction(data: FormRegister) {
       email: email, 
       password: password
     })
-    return response.data
+    return {
+      success: true,
+      data: response.data
+    }
   } catch(error) {
-    throw error
+    if(error instanceof AxiosError) {
+      return {
+        success: false,
+        message: error.response?.data?.message || "Erro no cadastro"
+      }
+    }
+    return {
+      success: false,
+      message: "Erro interno"
+    }
   }
 }
 
@@ -63,7 +75,7 @@ export async function loginAction(data: FormLogin) {
     }
     return {
       success: false,
-      message: "Erro interno do servidor"
+      message: "Erro interno"
     }
   }
 }
@@ -80,7 +92,8 @@ export async function getProfile() {
       }
     })
     return response.data
-  } catch {
+
+  } catch(error) {
     return
   }
 }

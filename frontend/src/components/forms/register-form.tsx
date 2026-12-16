@@ -17,14 +17,14 @@ export default function RegisterForm() {
 
   async function handleRegister(data: FormRegister) {
     try {
-      await registerAction(data)
+      const response = await registerAction(data)
+      if(!response.success) {
+        toast.error(response.message)
+        return
+      }
       router.replace("/auth/login")
     } catch(error) {
-      if (isAxiosError(error)) {
-        toast.error("Erro ao realizar cadastro")
-      } else {
-        toast.error("Erro inesperado.")
-      }
+      toast.error("Erro inesperado.")
     }
   }
 
