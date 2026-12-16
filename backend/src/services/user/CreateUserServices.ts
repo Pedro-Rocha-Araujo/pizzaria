@@ -1,6 +1,7 @@
 import "dotenv/config"
 import prisma from "../../prisma/index.js"
 import { hash } from "bcrypt"
+import { ApiError } from "../../config/error-class.js"
 
 interface CreateUserProps {
   name: string,
@@ -16,7 +17,7 @@ export default class CreateUserService {
       }
     })
     if(checkEmail) {
-      throw new Error("E-mail já cadastrado")
+      throw new ApiError("E-mail já cadastrado", 409)
     }
     const passwordHash = await hash(password, 10)
     const newUser = await prisma.user.create({

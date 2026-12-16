@@ -1,4 +1,5 @@
 import prisma from "../../prisma/index.js"
+import { ApiError } from "../../config/error-class.js"
 
 interface FinishOrderServiceProps {
   order_id: string
@@ -12,15 +13,14 @@ export class FinishOrderService {
       }
     })
     if(!checkOrder) {
-      throw new Error("Pedido não encontrado")
+      throw new ApiError("Pedido não encontrado", 404)
     }
     if(checkOrder.draft === true) {
-      throw new Error("O pedido ainda está em rascunho")
+      throw new ApiError("O pedido em rascunho", 409)
     }
     if(checkOrder.status === true) {
-      throw new Error("O pedido já foi finalizado")
+      throw new ApiError("O pedido finalizado", 409)
     }
-
     await prisma.order.update({
       where: {
         id: order_id
@@ -29,7 +29,6 @@ export class FinishOrderService {
         status: true
       }
     })
-
     return
   }
 }

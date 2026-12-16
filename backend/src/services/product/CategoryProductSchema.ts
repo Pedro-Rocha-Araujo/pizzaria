@@ -1,4 +1,5 @@
 import prisma from "../../prisma/index.js"
+import { ApiError } from "../../config/error-class.js"
 
 interface CategoryProductServiceProps {
   category_id: string
@@ -12,7 +13,7 @@ export class CategoryProductService {
       }
     })
     if(!checkCategory) {
-      throw new Error("Categoria não encontrada")
+      throw new ApiError("Categoria não encontrada", 404)
     }
     const products = await prisma.product.findMany({
       where: {

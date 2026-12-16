@@ -1,4 +1,5 @@
 import prisma from "../../prisma/index.js"
+import { ApiError } from "../../config/error-class.js"
 
 interface DeleteProductServiceProps {
   product_id: string
@@ -13,7 +14,7 @@ export class DeleteProductService {
         }
       })
       if(!checkProduct) {
-        throw new Error("Produto não encontrado")
+        throw new ApiError("Produto não encontrado", 404)
       }
       await prisma.product.update({
         where: {
@@ -25,7 +26,7 @@ export class DeleteProductService {
       })
       return 
     } catch(error) {
-      throw new Error("Erro ao deletar o produto")
+      throw new ApiError("Erro ao deletar produto", 500)
     }
   }
 }

@@ -1,4 +1,5 @@
 import prisma from "../../prisma/index.js"
+import { ApiError } from "../../config/error-class.js"
 
 interface DeleteOrderServiceProps {
   order_id: string
@@ -12,7 +13,7 @@ export class DeleteOrderService {
       }
     })
     if(!checkOrder) {
-      throw new Error("Pedido não encontrado")
+      throw new ApiError("Pedido não encontrado", 404)
     }
 
     try {
@@ -22,7 +23,7 @@ export class DeleteOrderService {
         }
       })
     } catch(error) {
-      throw new Error("Erro ao deletar o pedido")
+      throw new ApiError("Erro ao deletar pedido")
     }
   }
 }

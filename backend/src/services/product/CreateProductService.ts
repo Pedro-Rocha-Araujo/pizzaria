@@ -1,6 +1,7 @@
 import prisma from "../../prisma/index.js"
 import cloudinary from "../../config/cloudinary.js"
 import { Readable } from "node:stream"
+import { ApiError } from "../../config/error-class.js"
 
 interface CreateProductProps {
   name: string,
@@ -22,7 +23,7 @@ export class CreateProductService {
       }
     })
     if(!checkCategory) {
-      throw new Error("Categoria não encontrada.")
+      throw new ApiError("Categoria não encontrada.", 404)
     }
     let bannerUrl = ""
     try {
@@ -43,7 +44,7 @@ export class CreateProductService {
       })
       bannerUrl = result.secure_url 
     } catch(error) {
-      throw new Error("Erro ao fazer o upload da imagem")
+      throw new ApiError("Erro ao subir imagem", 400)
     }
     const newProduct = await prisma.product.create({
       data: {

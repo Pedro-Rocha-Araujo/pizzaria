@@ -1,4 +1,5 @@
 import prisma from "../../prisma/index.js"
+import { ApiError } from "../../config/error-class.js"
 
 interface ShowOrderServiceProps {
   order_id: string
@@ -12,7 +13,7 @@ export class ShowOrderService {
       }
     })
     if(!checkOrder) {
-      throw new Error("Pedido não encontrado")
+      throw new ApiError("Pedido não encontrado", 404)
     }
 
     const order = await prisma.order.findFirst({

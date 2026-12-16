@@ -1,4 +1,5 @@
 import prisma from "../../prisma/index.js"
+import { ApiError } from "../../config/error-class.js"
 
 interface CreateOrderServiceProps {
   name?: string,
@@ -24,7 +25,7 @@ export class CreateOrderService {
       })
       return newOrder
     } catch(error) {
-      throw new Error("Erro ao cadastrar pedido")
+      throw new ApiError("Erro ao cadastrar pedido", 400)
     }
   }
 }

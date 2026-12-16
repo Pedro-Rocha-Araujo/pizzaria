@@ -1,4 +1,5 @@
 import prisma from "../../prisma/index.js"
+import { ApiError } from "../../config/error-class.js"
 
 interface DetailServicesParams {
   user_id: string
@@ -20,9 +21,8 @@ export class DetailsUserServices {
       }
     })
     if(!detailsUser) {
-      throw new Error("Usuário não encontrado")
+      throw new ApiError("Usuário não encontrado", 404)
     }
-
     return detailsUser
   }
 }

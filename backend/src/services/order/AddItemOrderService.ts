@@ -1,4 +1,5 @@
 import prisma from "../../prisma/index.js"
+import { ApiError } from "../../config/error-class.js"
 
 interface AddItemOrderServiceProps {
   order_id: string,
@@ -15,7 +16,7 @@ export class AddItemOrderService {
         }
       })
       if(!checkOrder) {
-        throw new Error("Pedido não encontrado")
+        throw new ApiError("Pedido não encontrado", 404)
       }
 
       const checkProduct = await prisma.product.findFirst({
@@ -25,9 +26,8 @@ export class AddItemOrderService {
         }
       })
       if(!checkProduct) {
-        throw new Error("Produto não encontrado")
+        throw new ApiError("Produto não encontrado", 404)
       }
-
       const newItem = await prisma.item.create({
         data: {
           order_id: order_id,
@@ -51,10 +51,9 @@ export class AddItemOrderService {
           }
         }
       })
-
       return newItem
     } catch(error) {
-      throw new Error("Erro ao adicionar novo item ao pedido")
+      throw new ApiError("Erro ao adicionar item", 400)
     }
   }
 }

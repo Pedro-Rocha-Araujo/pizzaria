@@ -1,4 +1,5 @@
 import prisma from "../../prisma/index.js"
+import { ApiError } from "../../config/error-class.js"
 
 interface CreateCategoryInterface {
   name: string
@@ -19,7 +20,7 @@ export class CreateCategoryService {
       })
       return newCategory
     } catch(error) {
-      throw new Error("Erro ao criar categoria.")
+      throw new ApiError("Erro ao criar categoria.", 400)
     }
   }
 }
