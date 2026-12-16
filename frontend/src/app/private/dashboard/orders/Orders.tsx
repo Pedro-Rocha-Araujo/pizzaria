@@ -5,6 +5,7 @@ import axios from "axios"
 import CardOrder from "@/components/cards/CardOrder"
 import { OrderInterface } from "@/lib/interfaces"
 import ErrorMessage from "@/components/ErrorMessage"
+import Loading from "@/components/Loading"
 
 interface OrdersProps {
   token?: string
@@ -14,7 +15,6 @@ export default function Orders({token}: OrdersProps) {
   const [loading, setLoading] = useState<boolean>(true)
   const [draft, setDraft] = useState<boolean>(false)
   const [orders, setOrders] = useState<OrderInterface[]>([])
-  console.log(orders)
 
   async function handleGetOrders() {
     try {
@@ -32,7 +32,7 @@ export default function Orders({token}: OrdersProps) {
   }
   useEffect(()=> {
     handleGetOrders()
-  }, [])
+  }, [draft])
 
   return (
     <div>
@@ -53,8 +53,12 @@ export default function Orders({token}: OrdersProps) {
         </div>
       </header>
 
+      { loading && (
+        <Loading />
+      ) }
+
       <div className="w-full max-w-2xl lg:max-w-none mx-auto grid lg:grid-cols-2 xl:grid-cols-3 gap-2">
-        { orders.length === 0 ? (
+        { orders.length === 0 && !loading ? (
           <ErrorMessage 
             message="Nenhum pedido encontrado"
           />
