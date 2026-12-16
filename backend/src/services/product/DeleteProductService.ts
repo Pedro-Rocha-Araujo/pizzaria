@@ -7,6 +7,14 @@ interface DeleteProductServiceProps {
 export class DeleteProductService {
   async execute({ product_id }: DeleteProductServiceProps) {
     try {
+      const checkProduct = await prisma.product.findFirst({
+        where: {
+          id: product_id
+        }
+      })
+      if(!checkProduct) {
+        throw new Error("Produto não encontrado")
+      }
       await prisma.product.update({
         where: {
           id: product_id

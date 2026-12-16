@@ -2,6 +2,7 @@ import "dotenv/config"
 import prisma from "../../prisma/index.js"
 import { compare } from "bcrypt"
 import jwt from "jsonwebtoken"
+import { ApiError } from "../../config/error-class.js"
 
 interface AuthUserProps {
   email: string,
@@ -16,12 +17,12 @@ export class AuthUserService {
       }
     })
     if(!checkUser) {
-      throw new Error("Informações Incorretas.")
+      throw new ApiError("E-mail não cadastrado", 404)
     }
 
     const comparePassword = await compare(password, checkUser.password)
     if(!comparePassword) {
-      throw new Error("Informações Incorretas.")
+      throw new ApiError("Informações Incorretas.", 400)
     }
 
     const token = jwt.sign(

@@ -17,14 +17,14 @@ export default function LoginForm() {
 
   async function handleLogin(data: FormLogin) {
     try {
-      await loginAction(data)
+      const response = await loginAction(data)
+      if(!response.success) {
+        toast.error(response.message)
+        return
+      }
       router.replace("/private/dashboard")
     } catch(error) {
-      if (isAxiosError(error)) {
-        toast.error("Erro ao fazer o login")
-      } else {
-        toast.error("Erro inesperado.")
-      }
+      toast.error("Erro inesperado")
     }
   }
 

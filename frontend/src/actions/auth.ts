@@ -3,6 +3,7 @@
 import axios from "axios"
 import { getToken, setToken, deleteToken } from "@/lib/cookie"
 import { redirect } from "next/navigation"
+import { isAxiosError } from "axios"
 
 export interface FormRegister {
   name: string,
@@ -42,16 +43,28 @@ export async function registerAction(data: FormRegister) {
 }
 
 export async function loginAction(data: FormLogin) {
-  const { email, password } = data
   try {
+    const { email, password } = data
     const response = await authApi.post("/auth", {
       email: email, 
       password: password
     })
     await setToken(response.data.token)
-    return response.data
+    return {
+      success: true,
+      data: response.data
+    }
   } catch(error) {
-    throw error
+    if (isAxiosError(error)) {
+      return {
+        success: false,
+        message: error.response?.data?.message || "Erro ao fazer login"
+      }
+    }
+    return {
+      success: false,
+      message: "Erro interno do servidor"
+    }
   }
 }
 
