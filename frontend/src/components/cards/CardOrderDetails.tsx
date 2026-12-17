@@ -41,29 +41,33 @@ export default function CardOrderDetails(
         <div className="bg-black/80 fixed w-full min-h-dvh top-0 left-0 flex items-center justify-center">
 
           <form
-            className="relative bg-background-card py-4 px-2 w-full max-w-2xl text-white grid gap-1 rounded-lg"
+            className="relative bg-background-card py-4 px-3 w-full max-w-2xl text-white grid gap-1 rounded-lg"
           >
-            <h1 className="text-2xl sm:text-4xl mb-2 text-center font-semibold">
+            <h1 className="text-3xl sm:text-4xl mb-6 text-center font-semibold">
               Detalhes do pedido
             </h1>
 
-            <div className="grid grid-cols-2 my-4">
+            <div className="grid grid-cols-3">
+
               <div className="grid">
-                <label className="text-sm md:text-lg font-semibold">Cliente:</label>
+                <label className="text-md md:text-lg font-semibold">Cliente:</label>
                 <span>{order.name?order.name:"Não informado"}</span>
               </div>
-              <div className="grid">
-                <label className="text-sm md:text-lg font-semibold">Mesa:</label>
-                <span>N° {order.table}</span>
+
+              <div className="grid justify-center">
+                <label className="text-md md:text-lg text-center font-semibold">Status:</label>
+                <span className="bg-gray-600 text-white py-1 px-3 rounded-xl text-xs">
+                  {order.draft?"Rascunho":"Em produção"}
+                </span>
               </div>
+
+              <div className="grid justify-end">
+                <label className="text-md md:text-lg font-semibold">Mesa</label>
+                <span className="text-center"><strong>N°</strong> {order.table}</span>
+              </div>
+
             </div>
 
-            <div className="grid justify-start">
-              <label className="text-sm md:text-lg font-semibold">Status:</label>
-              <span className="bg-gray-600 text-white py-1 px-3 rounded-xl text-xs">
-                {order.draft?"Rascunho":"Em produção"}
-              </span>
-            </div>
 
             <div className="my-4">
               <h2 className="text-lg md:text-xl font-semibold">Itens:</h2>
@@ -82,7 +86,7 @@ export default function CardOrderDetails(
                           <span>{formatCurrency(item.product.price)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <label>Quantidade: {item.amount}</label>
+                          <label><strong>Quantidade:</strong> {item.amount}</label>
                           <span>{formatCurrency(item.amount*item.product.price)}</span>
                         </div>
                         <hr 
@@ -96,7 +100,7 @@ export default function CardOrderDetails(
             </div>
 
             <div className="flex justify-between ">
-              <label className="text-sm md:text-lg font-semibold">Total: </label>
+              <label className="text-base md:text-lg font-semibold">Total: </label>
               <span>{formatCurrency(calculateTotalOrder(order))}</span>
             </div>
 
@@ -107,7 +111,7 @@ export default function CardOrderDetails(
             </button>
            
             
-            <button className="absolute top-5 right-4" type="button" onClick={handleCard}>
+            <button className="absolute top-6 right-4" type="button" onClick={handleCard}>
               <i className="fa-solid fa-xmark fa-xl"></i>
             </button>
 
