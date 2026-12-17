@@ -3,13 +3,16 @@
 import { useState } from "react" 
 import { useRouter } from "next/navigation"
 import { toast } from "react-toastify"
+import { OrderInterface } from "@/lib/interfaces"
+import { formatCurrency } from "@/lib/currency"
 
 interface CardOrderDetailsProps {
   children: React.ReactNode,
+  order: OrderInterface
 }
 
 export default function CardOrderDetails(
-  {children}: CardOrderDetailsProps
+  {children, order}: CardOrderDetailsProps
 ) {  
   const [open, setOpen] = useState<boolean>(false)
 
@@ -17,6 +20,15 @@ export default function CardOrderDetails(
 
   function handleCard() {
     setOpen(!open)
+  }
+
+  function calculateTotalOrder(order: OrderInterface) {
+    if(!order.items) {
+      return 0
+    }
+    return order.items.reduce((total, item)=> {
+      return total + (item.amount * item.product.price)
+    }, 0)
   }
 
   return (
@@ -31,35 +43,71 @@ export default function CardOrderDetails(
           <form
             className="relative bg-background-card py-4 px-2 w-full max-w-2xl text-white grid gap-1 rounded-lg"
           >
-            <h1 className="text-2xl sm:text-3xl text-center font-semibold">
+            <h1 className="text-2xl sm:text-4xl mb-2 text-center font-semibold">
               Detalhes do pedido
             </h1>
 
-            <div className="grid grid-cols-2">
-              <div>
-                <label className="grid">Mesa:</label>
-                <span>N° 10</span>
+            <div className="grid grid-cols-2 my-4">
+              <div className="grid">
+                <label className="text-sm md:text-lg font-semibold">Cliente:</label>
+                <span>{order.name?order.name:"Não informado"}</span>
               </div>
               <div className="grid">
-                <label>Cliente:</label>
-                <span>Pedro Rocha</span>
+                <label className="text-sm md:text-lg font-semibold">Mesa:</label>
+                <span>N° {order.table}</span>
               </div>
             </div>
 
             <div className="grid justify-start">
-              <label>Status:</label>
+              <label className="text-sm md:text-lg font-semibold">Status:</label>
               <span className="bg-gray-600 text-white py-1 px-3 rounded-xl text-xs">
-                Rascunho
+                {order.draft?"Rascunho":"Em produção"}
               </span>
+            </div>
+
+            <div className="my-4">
+              <h2 className="text-lg md:text-xl font-semibold">Itens:</h2>
+              <hr 
+                className="text-border-inputs my-1"
+              />
+              <div className="h-25 overflow-auto relative" id="no-scroll">
+                { order.items.length === 0 ? (
+                  <span className="font-light">Nenhum item até o momento</span>
+                ) : (
+                  order.items.map((item)=> {
+                    return (
+                      <div key={item.id}>
+                        <div className="flex justify-between">
+                          <label>{item.product.name}</label>
+                          <span>{formatCurrency(item.product.price)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <label>Quantidade: {item.amount}</label>
+                          <span>{formatCurrency(item.amount*item.product.price)}</span>
+                        </div>
+                        <hr 
+                          className="text-border-inputs my-1"
+                        />
+                      </div>
+                    )
+                  })
+                ) }
+              </div>
+            </div>
+
+            <div className="flex justify-between ">
+              <label className="text-sm md:text-lg font-semibold">Total: </label>
+              <span>{formatCurrency(calculateTotalOrder(order))}</span>
             </div>
 
             <button 
               type="button"
-              className="bg-red-800 py-2.5 rounded-lg">
-              Excluir 
+              className="bg-brand text-background font-semibold py-2 px-3 rounded-lg">
+              Finalizar pedido 
             </button>
+           
             
-            <button className="absolute top-6 right-3" type="button" onClick={handleCard}>
+            <button className="absolute top-5 right-4" type="button" onClick={handleCard}>
               <i className="fa-solid fa-xmark fa-xl"></i>
             </button>
 

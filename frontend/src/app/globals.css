@@ -32,3 +32,8 @@ input {
 input[type="file"] {
   display: none;
 }
+
+#no-scroll::-webkit-scrollbar {
+  display: none;
+  
+}

@@ -24,7 +24,7 @@ export default function CardOrder({ order }: CardOrderProps) {
         <div>
           <h2 className="text-white text-lg md:text-xl font-semibold">Mesa {order.table}</h2>
           <span className="text-gray-200 text-sm md:text-base">
-            <strong className="font-semibold">Cliente:</strong> {order.name?order.name:"Sem nome"}
+            <strong className="font-semibold">Cliente:</strong> {order.name?order.name:"Não informado"}
           </span>
         </div>
         <span className="bg-gray-600 text-white py-1 px-3 rounded-xl text-xs">
@@ -43,7 +43,7 @@ export default function CardOrder({ order }: CardOrderProps) {
         { order.items.length > 0 && (
           order.items.slice(0, 2).map((item)=> {
             return (
-              <div>
+              <div key={item.id}>
                 <span className="text-gray-200 text-sm md:text-base">
                   <strong className="font-semibold">{item.amount}x</strong> {item.product.name}
                 </span>
@@ -61,7 +61,7 @@ export default function CardOrder({ order }: CardOrderProps) {
         <span className="text-white text-lg sm:text-xl">
           <strong className="text-brand font-semibold">Total:</strong> {formatCurrency(calculateTotalOrder(order))}
         </span>
-        <CardOrderDetails>
+        <CardOrderDetails order={order}>
           <button className="bg-brand text-sm sm:text-base py-1 px-3 rounded-2xl">
             <i className="fa-solid fa-eye"></i> Detalhes
           </button>
