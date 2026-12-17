@@ -54,7 +54,8 @@ export default function Orders({token}: OrdersProps) {
       </header>
 
       { loading && (
-        <Loading />
+        <Loading 
+        />
       ) }
 
       <div className="w-full max-w-2xl lg:max-w-none mx-auto grid lg:grid-cols-2 xl:grid-cols-3 gap-2">
@@ -67,6 +68,7 @@ export default function Orders({token}: OrdersProps) {
             return (
               <CardOrder 
                 key={order.id}
+                order={order}
               />
             )
           })
