@@ -44,7 +44,7 @@ export default function DeleteProductCard(
         <div className="bg-black/80 fixed w-full min-h-dvh top-0 left-0 flex items-center justify-center">
 
           <form
-            className="relative bg-background-card py-4 px-2 w-full max-w-2xl text-white grid gap-1 rounded-lg"
+            className="relative border border-border-inputs bg-background-card py-4 px-2 w-full max-w-2xl text-white grid gap-1 rounded-lg"
           >
             <h1 className="text-2xl sm:text-3xl text-center font-semibold">
               Excluir Produto

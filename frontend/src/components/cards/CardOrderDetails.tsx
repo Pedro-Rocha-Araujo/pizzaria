@@ -41,10 +41,10 @@ export default function CardOrderDetails(
         <div className="bg-black/80 fixed w-full min-h-dvh top-0 left-0 flex items-center justify-center">
 
           <form
-            className="relative bg-background-card py-4 px-3 w-full max-w-2xl text-white grid gap-1 rounded-lg"
+            className="relative border border-border-inputs bg-background-card py-6 px-3 w-full max-w-2xl text-white grid gap-1 rounded-lg"
           >
             <h1 className="text-3xl sm:text-4xl mb-6 text-center font-semibold">
-              Detalhes do pedido
+              Detalhes do Pedido
             </h1>
 
             <div className="grid grid-cols-3">
@@ -55,16 +55,16 @@ export default function CardOrderDetails(
               </div>
 
               <div className="grid justify-center">
+                <label className="text-md md:text-lg font-semibold">Mesa</label>
+                <span className="text-center"><strong>N°</strong> {order.table}</span>
+              </div>
+              <div className="grid justify-end">
                 <label className="text-md md:text-lg text-center font-semibold">Status:</label>
                 <span className="bg-gray-600 text-white py-1 px-3 rounded-xl text-xs">
                   {order.draft?"Rascunho":"Em produção"}
                 </span>
               </div>
 
-              <div className="grid justify-end">
-                <label className="text-md md:text-lg font-semibold">Mesa</label>
-                <span className="text-center"><strong>N°</strong> {order.table}</span>
-              </div>
 
             </div>
 
