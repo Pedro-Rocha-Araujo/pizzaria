@@ -1,9 +1,7 @@
 'use client'
-
-import { useRouter } from "next/navigation" 
+import { signOut } from "@/actions/auth"
 
 export default function AccessDenied() {
-  const router = useRouter()
   
   return (
     <div className="min-h-dvh bg-background w-full flex items-center justify-center gap-4">
@@ -21,7 +19,7 @@ export default function AccessDenied() {
         <p className="text-gray-400 text-sm md:text-base text-center">O painel administrativo é restrito para usuários que possuem autorização. Informe um superior para receber esse acesso.</p>
 
         <button 
-          onClick={()=>router.replace("/private/dashboard")} 
+          onClick={async()=>await signOut()} 
           className="bg-red-800 text-white py-1 rounded-xl sm:text-sm md:text-base font-semibold"
           >
           <i className="fa-solid fa-right-from-bracket p-2"></i>Sair

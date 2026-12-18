@@ -81,6 +81,7 @@ export async function loginAction(data: FormLogin) {
 
 export async function getProfile() {
   const token = await getToken()
+  console.log("oi")
   if(!token) {
     redirect("/auth/login")
   }
@@ -110,4 +111,5 @@ export async function requireAdmin(): Promise<UserInterface> {
 
 export async function signOut() {
   await deleteToken()
+  await getProfile()
 }
