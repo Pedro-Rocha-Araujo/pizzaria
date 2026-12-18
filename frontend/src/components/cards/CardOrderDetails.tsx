@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { toast } from "react-toastify"
 import { OrderInterface } from "@/lib/interfaces"
 import { formatCurrency } from "@/lib/currency"
+import { finishOrder } from "@/actions/orders"
 
 interface CardOrderDetailsProps {
   children: React.ReactNode,
@@ -29,6 +30,17 @@ export default function CardOrderDetails(
     return order.items.reduce((total, item)=> {
       return total + (item.amount * item.product.price)
     }, 0)
+  }
+
+  async function handleFinishOrder(order_id: string) {
+    const response = await finishOrder(order_id)
+    if(!response.success) {
+      toast.error(response.message)
+      return
+    }
+    toast.success("Pedido Finalizado")
+    handleCard()
+    router.refresh()
   }
 
   return (
@@ -106,6 +118,7 @@ export default function CardOrderDetails(
 
             <button 
               type="button"
+              onClick={()=>handleFinishOrder(order.id)}
               className="bg-brand text-background font-semibold py-2 px-3 rounded-lg">
               Finalizar pedido 
             </button>
