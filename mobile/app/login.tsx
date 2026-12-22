@@ -1,7 +1,8 @@
 import { 
-  View, Text, KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, TouchableOpacity
+  View, Text, KeyboardAvoidingView, ScrollView, StyleSheet, TouchableOpacity
 } from "react-native"
 import { colors, fontSize } from "@/constants/theme"
+import Input from "@/components/input"
 
 export default function Login() {
   return (
@@ -13,17 +14,15 @@ export default function Login() {
         </View>
 
         <View style={styles.formContainer}>
-          <Text style={styles.label}>E-mail</Text>
-          <TextInput
-            style={styles.input}
-            placeholderTextColor={colors.gray}
+          <Input 
+            label="E-mail"
             placeholder="Digite o E-mail"
-          />
-          <Text style={styles.label}>Senha</Text>
-          <TextInput
-            style={styles.input} 
             placeholderTextColor={colors.gray}
+          />
+          <Input 
+            label="Senha"
             placeholder="Digite a Senha"
+            placeholderTextColor={colors.gray}
           />
           <TouchableOpacity style={styles.button}>
             <Text style={styles.textButton}>Logar</Text>
@@ -54,21 +53,11 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     gap: 6,
   },
-  label: {
-    color: "#fff"
-  },
-  input: {
-    width: "100%",
-    backgroundColor: colors.backgroundInput,
-    borderWidth: 1,
-    borderColor: colors.gray,
-    paddingHorizontal: 8
-  },
   button: {
     backgroundColor: colors.brand,
     width: "100%",
     paddingVertical: 14,
-    marginTop: 6
+    marginTop: 8
   },
   textButton: {
     textAlign: "center",
