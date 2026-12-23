@@ -36,9 +36,11 @@ const styles = StyleSheet.create({
   },
   input: {
     width: "100%",
+    color: "#fff",
     backgroundColor: colors.backgroundInput,
     borderWidth: 0.5,
     borderColor: colors.gray,
+    paddingVertical: 12,
     paddingHorizontal: 8
   }
 })

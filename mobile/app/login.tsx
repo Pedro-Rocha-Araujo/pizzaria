@@ -1,13 +1,29 @@
+import { useState } from "react"
 import { 
-  View, Text, KeyboardAvoidingView, ScrollView, StyleSheet, TouchableOpacity
+  View, Text, KeyboardAvoidingView, ScrollView, StyleSheet, TouchableOpacity, Platform
 } from "react-native"
 import { colors, fontSize } from "@/constants/theme"
 import Input from "@/components/input"
+import Button from "@/components/button"
 
 export default function Login() {
+  const [email, setEmail] = useState<string>("")
+  const [password, setPassword] = useState<string>("")
+  const [loading, setLoading] = useState<boolean>(false)
+
+  function handleLogin() {
+    console.log({email, password, loading})
+  }
+
   return (
-    <KeyboardAvoidingView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+    <KeyboardAvoidingView 
+      style={styles.container}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+    >
+      <ScrollView 
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.scrollContent}
+      > 
 
         <View>
           <Text style={styles.title}>Login</Text>
@@ -18,15 +34,23 @@ export default function Login() {
             label="E-mail"
             placeholder="Digite o E-mail"
             placeholderTextColor={colors.gray}
+            keyboardType="email-address"
+            value={email}
+            onChangeText={(e)=>setEmail(e)}
           />
           <Input 
             label="Senha"
             placeholder="Digite a Senha"
             placeholderTextColor={colors.gray}
+            secureTextEntry={true}
+            value={password}
+            onChangeText={(e)=>setPassword(e)}
           />
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.textButton}>Logar</Text>
-          </TouchableOpacity>
+          <Button 
+            text="Logar"
+            loading={loading}
+            onPress={handleLogin}
+          />
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
