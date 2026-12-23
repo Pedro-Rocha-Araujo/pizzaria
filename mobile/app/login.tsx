@@ -6,6 +6,7 @@ import { colors } from "@/constants/theme"
 import Input from "@/components/input"
 import Button from "@/components/button"
 import { useAuthContext } from "./contexts/AuthContext"
+import { AxiosError } from "axios" 
 
 export default function Login() {
   const [email, setEmail] = useState<string>("")
@@ -16,12 +17,17 @@ export default function Login() {
   async function handleLogin() {
     if(!email.trim() || !password.trim()) {
       Alert.alert("Erro", "Preencha todos os campos")
+      return
     }
-
     try {
       setLoading(true)
-      await signIn(email, password)
-    } catch {
+      const response = await signIn(email, password)
+      console.log(response)
+    } catch(error) {
+      if(error instanceof AxiosError) {
+        Alert.alert("Erro", error.response?.data.message)
+        return
+      }
       Alert.alert("Erro", "Erro ao realizar o login")
       setLoading(false)
     } finally {

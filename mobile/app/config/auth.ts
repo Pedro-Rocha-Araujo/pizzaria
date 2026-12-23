@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 
 export const authApi = axios.create({
   baseURL: "http://192.168.1.36:4000/users",
-  timeout: 5000,
+  timeout: 8000,
 })
 
 authApi.interceptors.request.use(
@@ -25,5 +25,6 @@ authApi.interceptors.response.use(
     if(error.response.status === 401) {
       await AsyncStorage.removeItem("@token:pizzeria")
     }
+    return Promise.reject(error)
   }
 )

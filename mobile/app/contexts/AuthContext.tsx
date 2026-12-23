@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react"
+import { authApi } from "../config/auth"
 
 interface AuthProviderProps {
   children: React.ReactNode
@@ -17,7 +18,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [loading, setLoading] = useState<boolean>(false)
 
   async function signIn(email: string, password: string) {
-    
+    console.log("Iniciando a requisição")
+    const response = await authApi.post("/auth", {
+      email: email,
+      password: password
+    })
+    return response.data
   }
 
   return (
