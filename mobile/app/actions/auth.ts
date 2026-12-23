@@ -1,0 +1,29 @@
+import axios from "axios"
+import AsyncStorage from "@react-native-async-storage/async-storage"
+
+export const authApi = axios.create({
+  baseURL: "http://192.168.1.36:4000/users",
+  timeout: 5000,
+})
+
+authApi.interceptors.request.use(
+  async (config) => {
+    const token = await AsyncStorage.getItem("@token:pizzeria")
+    if(token) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
+
+    return config
+  }, (error) => {
+    return Promise.reject(error)
+  }
+)
+
+authApi.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    if(error.response.status === 401) {
+      await AsyncStorage.removeItem("@token:pizzeria")
+    }
+  }
+)

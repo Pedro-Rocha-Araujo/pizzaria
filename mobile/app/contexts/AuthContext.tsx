@@ -17,7 +17,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [loading, setLoading] = useState<boolean>(false)
 
   async function signIn(email: string, password: string) {
-
+    
   }
 
   return (
