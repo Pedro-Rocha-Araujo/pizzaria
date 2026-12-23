@@ -2,17 +2,20 @@ import { useState } from "react"
 import { 
   View, Text, KeyboardAvoidingView, ScrollView, StyleSheet, Alert
 } from "react-native"
+import { useRouter } from "expo-router"
 import { colors } from "@/constants/theme"
 import Input from "@/components/input"
 import Button from "@/components/button"
 import { useAuthContext } from "./contexts/AuthContext"
 import { AxiosError } from "axios" 
 
+
 export default function Login() {
   const [email, setEmail] = useState<string>("")
   const [password, setPassword] = useState<string>("")
   const [loading, setLoading] = useState<boolean>(false)
   const { signIn } = useAuthContext()
+  const router = useRouter()
 
   async function handleLogin() {
     if(!email.trim() || !password.trim()) {
@@ -21,8 +24,8 @@ export default function Login() {
     }
     try {
       setLoading(true)
-      const response = await signIn(email, password)
-      console.log(response)
+      await signIn(email, password)
+      router.replace("/(authenticated)/dashboard")
     } catch(error) {
       if(error instanceof AxiosError) {
         Alert.alert("Erro", error.response?.data.message)
