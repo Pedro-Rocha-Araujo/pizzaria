@@ -1,28 +1,42 @@
 import { useState } from "react"
 import { 
-  View, Text, KeyboardAvoidingView, ScrollView, StyleSheet, TouchableOpacity, Platform
+  View, Text, KeyboardAvoidingView, ScrollView, StyleSheet, Alert
 } from "react-native"
-import { colors, fontSize } from "@/constants/theme"
+import { colors } from "@/constants/theme"
 import Input from "@/components/input"
 import Button from "@/components/button"
+import { useAuthContext } from "./contexts/AuthContext"
 
 export default function Login() {
   const [email, setEmail] = useState<string>("")
   const [password, setPassword] = useState<string>("")
   const [loading, setLoading] = useState<boolean>(false)
+  const { signIn } = useAuthContext()
 
-  function handleLogin() {
-    console.log({email, password, loading})
+  async function handleLogin() {
+    if(!email.trim() || !password.trim()) {
+      Alert.alert("Erro", "Preencha todos os campos")
+    }
+
+    try {
+      setLoading(true)
+      await signIn(email, password)
+    } catch {
+      Alert.alert("Erro", "Erro ao realizar o login")
+      setLoading(false)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <KeyboardAvoidingView 
       style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={"padding"}
     >
       <ScrollView 
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled" 
+        contentContainerStyle={styles.scrollContent} 
       > 
 
         <View>
