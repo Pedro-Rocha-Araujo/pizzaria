@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react"
+import { createContext, useContext, useState, useEffect } from "react"
 import { authApi } from "../config/auth"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { User, LoginResponse } from "../interfaces" 
@@ -6,12 +6,13 @@ import { User, LoginResponse } from "../interfaces"
 interface AuthProviderProps {
   children: React.ReactNode
 }
-
+ 
 interface AuthContextData {
   user: User | null,
   signed: boolean,
   loading: boolean,
-  signIn: (email: string, password: string)=> Promise<void>
+  signIn: (email: string, password: string) => Promise<void>,
+  signOut: () => Promise<void>
 }
 
 export const AuthContext = createContext({} as AuthContextData)
@@ -20,6 +21,27 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [signed, setSigned] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
   const [user, setUser] = useState<User | null>(null)
+
+  useEffect(()=> {
+    loadStorageData()
+  }, [])
+  
+  async function loadStorageData() {
+    try {
+      setLoading(true)
+      const tokenStorage = await AsyncStorage.getItem("@token:pizzeria")
+      const userStorage = await AsyncStorage.getItem("@user:pizzeria")
+      if(tokenStorage && userStorage) {
+        setUser(JSON.parse(userStorage))
+        setSigned(true)
+      }
+    } catch(error) {
+      console.log(error)
+      setLoading(false)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   async function signIn(email: string, password: string) {
     console.log("Iniciando a requisição")
@@ -33,13 +55,21 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser(user)
   }
 
+  async function signOut() {
+    await AsyncStorage.removeItem("@token:pizzeria")
+    await AsyncStorage.removeItem("@user:pizzeria")
+    setUser(null)
+    setSigned(false)
+  }
+
   return (
     <AuthContext
       value={{
         user,
         signed,
         loading,
-        signIn
+        signIn,
+        signOut
       }}
     >
       {children}
