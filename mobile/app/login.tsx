@@ -52,7 +52,7 @@ export default function Login() {
           <Title 
             textBase="Pizza"
             textBrand="App"
-            style={{ marginBottom: 8}}
+            style={{ fontSize: 46, marginBottom: 8}}
           />
         </View>
 
@@ -75,10 +75,13 @@ export default function Login() {
           />
           <Button 
             text="Logar"
+            style={{ marginTop: 8 }}
             loading={loading}
             onPress={handleLogin}
           />
+
         </View>
+        
       </ScrollView>
     </KeyboardAvoidingView>
   )
@@ -95,19 +98,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   formContainer: {
-    width: "90%",
+    width: "94%",
     flexDirection: "column",
     gap: 6,
   },
-  button: {
-    backgroundColor: colors.brand,
-    width: "100%",
-    paddingVertical: 14,
-    marginTop: 8
-  },
-  textButton: {
-    textAlign: "center",
-    fontWeight: "bold",
-    fontSize: 14,
-  }
 })
