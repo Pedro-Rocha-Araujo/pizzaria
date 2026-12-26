@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar"
 import { useAuthContext } from "../contexts/AuthContext"
 import { colors } from "@/constants/theme"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import Title from "@/components/title"
 import Input from "@/components/input"
 import Button from "@/components/button"
 
@@ -26,16 +27,17 @@ export default function Dashboard() {
 
           <View style={[styles.header, { paddingTop: incet.top + 12 }]}>
             <TouchableOpacity style={styles.headerButton}>
-              <Text style={styles.headerTextButton} >Sair</Text>
+              <Text style={styles.headerTextButton}>Sair</Text>
             </TouchableOpacity>
           </View>
 
           <View style={styles.content}>
 
             <View>
-              <Text style={styles.title}>
-                Pizza<Text style={styles.titleBrand}>App</Text>
-              </Text>
+              <Title 
+                textBase="Pizza"
+                textBrand="App"
+              />
             </View>
 
             <View style={styles.form}>
@@ -49,7 +51,7 @@ export default function Dashboard() {
               <Button 
                 text="Abrir pedido"
                 style={{  
-                  backgroundColor: colors.green,
+                  backgroundColor: colors.brand,
                 }}
               />
             </View>
@@ -77,7 +79,6 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     justifyContent: "flex-end",
-    paddingVertical: 12,
     paddingHorizontal: 16
   },
   headerButton: {
@@ -88,22 +89,14 @@ const styles = StyleSheet.create({
   },
   headerTextButton: {
     color: colors.primary,
-    fontSize: 16,
+    fontSize: 12,
   },
   content: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 10
-  },
-  title: {
-    textAlign: "center",
-    color: colors.primary,
-    fontSize: 42,
-    fontWeight: "bold",
-  },
-  titleBrand: {
-    color: colors.brand
+    gap: 6,
+    marginBottom: 90
   },
   form: {
     width: "90%",
@@ -113,6 +106,5 @@ const styles = StyleSheet.create({
   formTitle: {
     color: "#fff",
     fontSize: 18,
-    fontWeight: "600"
   }
 })

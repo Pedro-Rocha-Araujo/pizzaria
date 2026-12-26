@@ -4,6 +4,7 @@ import {
 } from "react-native"
 import { useRouter } from "expo-router"
 import { colors } from "@/constants/theme"
+import Title from "@/components/title"
 import Input from "@/components/input"
 import Button from "@/components/button"
 import { useAuthContext } from "./contexts/AuthContext"
@@ -48,7 +49,11 @@ export default function Login() {
       > 
 
         <View>
-          <Text style={styles.title}>Login</Text>
+          <Title 
+            textBase="Pizza"
+            textBrand="App"
+            style={{ marginBottom: 8}}
+          />
         </View>
 
         <View style={styles.formContainer}>
@@ -88,11 +93,6 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
     alignItems: "center",
-  },
-  title: {
-    color: colors.brand,
-    fontSize: 42,
-    fontWeight: "bold"
   },
   formContainer: {
     width: "90%",
