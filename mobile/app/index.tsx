@@ -14,7 +14,7 @@ export default function Index() {
       return
     }
     const inAuthGroup = segments[0] === "(authenticated)"
-    if(!signed && inAuthGroup) {
+    if(!signed) {
       router.replace("/login")
     } else if(signed && !inAuthGroup) {
       router.replace("/(authenticated)/dashboard")

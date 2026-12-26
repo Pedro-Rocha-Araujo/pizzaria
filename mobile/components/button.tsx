@@ -8,7 +8,7 @@ interface ButtonProps extends TouchableOpacityProps {
 
 export default function Button({ text, loading=false, disabled, style, ...rest }: ButtonProps) {
   return (
-    <View>
+    <View style={styles.container}>
       <TouchableOpacity
       {...rest}
         style={[
@@ -27,14 +27,12 @@ export default function Button({ text, loading=false, disabled, style, ...rest }
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.background,
-    flex: 1,
+    width: "100%"
   },
   button: {
     backgroundColor: colors.brand,
     width: "100%",
     paddingVertical: 14,
-    marginTop: 8
   },
   disabled: {
     opacity: 0.6

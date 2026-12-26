@@ -32,7 +32,6 @@ export default function Login() {
         return
       }
       Alert.alert("Erro", "Erro ao realizar o login")
-      setLoading(false)
     } finally {
       setLoading(false)
     }

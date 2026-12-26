@@ -18,7 +18,7 @@ interface AuthContextData {
 export const AuthContext = createContext({} as AuthContextData)
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [signed, setSigned] = useState<boolean>(false)
+  const [signed, setSigned] = useState<boolean>(true)
   const [loading, setLoading] = useState<boolean>(false)
   const [user, setUser] = useState<User | null>(null)
 
@@ -44,15 +44,22 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }
 
   async function signIn(email: string, password: string) {
-    console.log("Iniciando a requisição")
-    const response = await authApi.post<LoginResponse>("/auth", {
-      email: email,
-      password: password
-    })
-    const { token, ...user } = response.data
-    await AsyncStorage.setItem("@token:pizzeria", token)
-    await AsyncStorage.setItem("@user:pizzeria", JSON.stringify(user))
-    setUser(user)
+    try {
+      setLoading(true)
+      const response = await authApi.post<LoginResponse>("/auth", {
+        email: email,
+        password: password
+      })
+      const { token, ...user } = response.data
+      await AsyncStorage.setItem("@token:pizzeria", token)
+      await AsyncStorage.setItem("@user:pizzeria", JSON.stringify(user))
+      setUser(user)
+      setSigned(true)
+    } catch(error) {
+      throw error
+    } finally {
+      setLoading(false)
+    }
   }
 
   async function signOut() {

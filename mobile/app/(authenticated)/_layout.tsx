@@ -19,9 +19,17 @@ export default function LayoutAuthenticated() {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <StatusBar style="light" />
       <Stack screenOptions={{ 
-        headerShown:false, 
+        headerShown:true, 
+        headerStyle: {
+          backgroundColor: colors.background
+        },
+        headerTintColor: colors.primary,
+        headerTitleStyle: {
+          fontWeight: "bold"
+        },
+        headerShadowVisible: false
       }}>
-        <Stack.Screen name="dashboard" />
+        <Stack.Screen name="dashboard" options={{ headerShown: false }} />
       </Stack>
     </View> 
   )
