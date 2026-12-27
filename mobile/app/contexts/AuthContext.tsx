@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react"
-import { authApi } from "../config/auth"
+import { authApi } from "../actions/auth"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { User, LoginResponse } from "../interfaces" 
 

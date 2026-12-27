@@ -3,7 +3,7 @@ import { AxiosError } from "axios"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 
 export const orderApi = axios.create({
-  baseURL: "http://192.168.1.36:4000/orders",
+  baseURL: "http://192.168.1.36:4000/order",
   timeout: 8000,
 })
 
@@ -30,12 +30,13 @@ orderApi.interceptors.response.use(
   }
 )
 
-export async function createOrder(table: string) {
+export async function createOrder(stringTable: string) {
   try {
-    if(!Number.isInteger(table)) {
+    const table = Number(stringTable)
+    if(!Number.isInteger(table) || table < 0) {
       return {
         success: false,
-        message: "Informe um número inteiro"
+        message: "Informe um número válido"
       }
     }
     const response = await orderApi.post("/", {

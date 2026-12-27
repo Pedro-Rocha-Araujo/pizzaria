@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { 
-  View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, KeyboardAvoidingView 
+  View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, KeyboardAvoidingView, Alert 
 } from "react-native"
 import { StatusBar } from "expo-status-bar"
 import { useAuthContext } from "../contexts/AuthContext"
@@ -9,12 +9,24 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 import Title from "@/components/title"
 import Input from "@/components/input"
 import Button from "@/components/button"
+import { createOrder } from "../actions/order"
 
 export default function Dashboard() {
   const [table, setTable] = useState("")
 
   const { signOut } = useAuthContext()
   const incet = useSafeAreaInsets()
+
+  async function handleCreateOrder() {
+    if(!table.trim()) {
+      return Alert.alert("Erro", "Informe a mesa que deseja abrir o pedido")
+    }
+    const response = await createOrder(table.trim())
+    if(!response.success) {
+      return Alert.alert("Erro", response.message)
+    }
+    setTable("")
+  }
 
   return (
     <View style={styles.container}>
@@ -53,9 +65,11 @@ export default function Dashboard() {
                 placeholderTextColor={colors.gray}
                 value={table}
                 onChangeText ={(e)=>setTable(e)}
+                keyboardType="numeric"
               />
               <Button 
                 text="Abrir pedido"
+                onPress={handleCreateOrder}
                 style={{  
                   backgroundColor: colors.brand,
                 }}
