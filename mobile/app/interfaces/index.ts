@@ -5,6 +5,26 @@ export interface User {
   role: "ADMIN" | "STAFF",
 }
 
+export interface Item {
+  id: string,
+  amount: number,
+  order_id: string,
+  product_id: string
+  createdAt: string,
+  updatedAt: string
+}
+
+export interface Order {
+  id: string,
+  table: number,
+  name?: string,
+  status: boolean,
+  draft: boolean,
+  items?: Item[]
+  createdAt: string,
+  updatedAt: string
+}
+
 export interface LoginResponse {
   id: string,
   name: string,

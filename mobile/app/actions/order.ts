@@ -44,7 +44,7 @@ export async function createOrder(stringTable: string) {
     })
     return {
       success: true,
-      response: response.data
+      data: response.data
     }
   } catch(error) {
     console.log(error)

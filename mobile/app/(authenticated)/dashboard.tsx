@@ -2,6 +2,7 @@ import { useState } from "react"
 import { 
   View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, KeyboardAvoidingView, Alert 
 } from "react-native"
+import { useRouter } from "expo-router"
 import { StatusBar } from "expo-status-bar"
 import { useAuthContext } from "../contexts/AuthContext"
 import { colors } from "@/constants/theme"
@@ -10,10 +11,13 @@ import Title from "@/components/title"
 import Input from "@/components/input"
 import Button from "@/components/button"
 import { createOrder } from "../actions/order"
+import { Order } from "../interfaces"
 
 export default function Dashboard() {
   const [table, setTable] = useState("")
+  const [loading, setLoading] = useState<boolean>(false)
 
+  const router = useRouter()
   const { signOut } = useAuthContext()
   const incet = useSafeAreaInsets()
 
@@ -21,11 +25,25 @@ export default function Dashboard() {
     if(!table.trim()) {
       return Alert.alert("Erro", "Informe a mesa que deseja abrir o pedido")
     }
-    const response = await createOrder(table.trim())
-    if(!response.success) {
-      return Alert.alert("Erro", response.message)
+    try {
+      setLoading(true)
+      const response = await createOrder(table.trim())
+      if(!response.success) {
+        return Alert.alert("Erro", response.message)
+      }
+      setTable("")
+      router.push({
+        pathname: "/(authenticated)/order", 
+        params: {
+          orderId: response.data.id,
+          table: response.data.table
+        }
+      })
+    } catch(error) {
+      console.log(error)
+    } finally {
+      setLoading(false)
     }
-    setTable("")
   }
 
   return (
@@ -70,6 +88,7 @@ export default function Dashboard() {
               <Button 
                 text="Abrir pedido"
                 onPress={handleCreateOrder}
+                loading={loading}
                 style={{  
                   backgroundColor: colors.brand,
                 }}
