@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { 
   View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, KeyboardAvoidingView 
 } from "react-native"
@@ -10,8 +11,11 @@ import Input from "@/components/input"
 import Button from "@/components/button"
 
 export default function Dashboard() {
+  const [table, setTable] = useState("")
+
   const { signOut } = useAuthContext()
   const incet = useSafeAreaInsets()
+
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
@@ -26,7 +30,7 @@ export default function Dashboard() {
         >
 
           <View style={[styles.header, { paddingTop: incet.top + 12 }]}>
-            <TouchableOpacity style={styles.headerButton}>
+            <TouchableOpacity onPress={()=>signOut()} style={styles.headerButton}>
               <Text style={styles.headerTextButton}>Sair</Text>
             </TouchableOpacity>
           </View>
@@ -47,6 +51,8 @@ export default function Dashboard() {
               <Input 
                 placeholder="Número da mesa"
                 placeholderTextColor={colors.gray}
+                value={table}
+                onChangeText ={(e)=>setTable(e)}
               />
               <Button 
                 text="Abrir pedido"
