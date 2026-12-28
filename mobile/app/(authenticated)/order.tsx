@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react"
 import { 
-  View, Text, TouchableOpacity, Alert, StyleSheet, ActivityIndicator, Pressable
+  View, Text, Alert, StyleSheet, ActivityIndicator, Pressable, ScrollView
 } from "react-native"
 import { useLocalSearchParams, useRouter } from "expo-router"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { getCategories } from "../actions/category"
 import { deleteOrder } from "../actions/order"
+import { Select } from "@/components/select"
 import { Category } from "../interfaces"
 import { colors } from "@/constants/theme"
 import { FontAwesome } from "@expo/vector-icons"
@@ -13,6 +14,8 @@ import { FontAwesome } from "@expo/vector-icons"
 export default function Order() {
   const [categories, setCategories] = useState<Category[]>()
   const [loading, setLoading] = useState<boolean>(true)
+
+  const [selectedCategory, setSelectedCategory] = useState("")
 
   const insets = useSafeAreaInsets()
 
@@ -57,7 +60,7 @@ export default function Order() {
     <View style={styles.container}>
 
       <View style={styles.header}>
-        <View style={[styles.headerContent, { paddingTop: insets.top, paddingBottom: insets.top/2 }]}>
+        <View style={[styles.headerContent, { paddingTop: insets.top*1.2, paddingBottom: insets.top/2 }]}>
           <Text style={styles.textHeaderContent}>
             Mesa {table}
           </Text>
@@ -69,11 +72,23 @@ export default function Order() {
 
       <View style={styles.body}>
 
-        <View style={styles.categoriesContainer}>
+        <ScrollView style={styles.categoriesContainer}>
           <Text style={styles.title}>
             Categorias
           </Text>
-        </View>
+          <Select 
+            options={categories?.map((cat) =>{
+              return {
+                label: cat.name,
+                value: cat.id
+              }
+            })}
+            label={"Categorias:"}
+            placeholder={"Selecione a categoria do produto"}
+            selectedValue={selectedCategory}
+            onValueChange={setSelectedCategory}
+          />
+        </ScrollView>
 
         <View style={styles.itemsContainer}>
           <Text style={styles.title}>
@@ -102,7 +117,8 @@ const styles = StyleSheet.create({
   title: {
     color: colors.primary,
     fontSize: 22,
-    fontWeight: 600
+    fontWeight: 600,
+    marginBottom: 6,
   },
   header: {
     borderBottomWidth: 1,
