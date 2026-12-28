@@ -36,7 +36,7 @@ export default function Dashboard() {
         pathname: "/(authenticated)/order", 
         params: {
           orderId: response.data.id,
-          table: response.data.table
+          table: String(response.data.table)
         }
       })
     } catch(error) {

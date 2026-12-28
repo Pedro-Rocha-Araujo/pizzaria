@@ -5,6 +5,13 @@ export interface User {
   role: "ADMIN" | "STAFF",
 }
 
+export interface Category {
+  id: string,
+  name: string
+  createdAt: string,
+  updatedAt: string
+}
+
 export interface Item {
   id: string,
   amount: number,
