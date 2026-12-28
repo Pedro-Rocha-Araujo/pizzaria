@@ -1,19 +1,25 @@
 import { useState, useEffect } from "react"
-import { View, Text, TouchableOpacity, Alert } from "react-native"
+import { 
+  View, Text, TouchableOpacity, Alert, StyleSheet, ActivityIndicator, Pressable
+} from "react-native"
 import { useLocalSearchParams, useRouter } from "expo-router"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { getCategories } from "../actions/category"
 import { Category } from "../interfaces"
+import { colors } from "@/constants/theme"
+import { FontAwesome } from "@expo/vector-icons"
 
 export default function Order() {
   const [categories, setCategories] = useState<Category[]>()
   const [loading, setLoading] = useState<boolean>(true)
+
+  const insets = useSafeAreaInsets()
 
   const router = useRouter()
   const { table, orderId } = useLocalSearchParams()  
 
   async function handleGetCategories() {
     const response = await getCategories()
-    console.log(response.data)
     if(!response.success) {
       Alert.alert("Erro", response.message)
       setLoading(false)
@@ -27,9 +33,100 @@ export default function Order() {
     handleGetCategories()
   }, [])
 
+  if(loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator
+          size={"large"}
+          color={colors.brand}
+        />
+      </View>
+    )
+  }
+
   return (
-    <View>
-      <Text>Página de Pedido</Text>
+    <View style={styles.container}>
+
+      <View style={styles.header}>
+        <View style={[styles.headerContent, { paddingTop: insets.top, paddingBottom: insets.top/2 }]}>
+          <Text style={styles.textHeaderContent}>
+            Mesa {table}
+          </Text>
+          <Pressable style={styles.iconHeaderContent}>
+            <FontAwesome name={"trash"} size={28} color={colors.primary} />
+          </Pressable>
+        </View>
+      </View>
+
+      <View style={styles.body}>
+
+        <View style={styles.categoriesContainer}>
+          <Text style={styles.title}>
+            Categorias
+          </Text>
+        </View>
+
+        <View style={styles.itemsContainer}>
+          <Text style={styles.title}>
+            Items
+          </Text>
+        </View>
+
+      </View>
+      
+
     </View>
   )
 }
+
+const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.background
+  },
+  container: {
+    flex: 1,
+    backgroundColor: colors.background
+  },
+  title: {
+    color: colors.primary,
+    fontSize: 22,
+    fontWeight: 600
+  },
+  header: {
+    borderBottomWidth: 1,
+    borderColor: colors.gray,
+  },
+  headerContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 16
+  },
+  textHeaderContent: {
+    color: colors.primary,
+    fontSize: 28,
+    fontWeight: "bold"
+  },
+  iconHeaderContent: {
+    backgroundColor: colors.red,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 4
+  },
+
+  body: {
+    marginTop: 24,
+    gap: 24,
+  },
+
+  categoriesContainer: {
+    paddingHorizontal: 16
+  },
+
+  itemsContainer: {
+    paddingHorizontal: 16
+  }
+})
