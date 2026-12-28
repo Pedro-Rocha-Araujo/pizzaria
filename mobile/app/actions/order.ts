@@ -60,3 +60,31 @@ export async function createOrder(stringTable: string) {
     }
   }
 }
+
+export async function deleteOrder(order_id: string) {
+  if(!order_id) {
+    return {
+      success: false,
+      message: "Id ddo pedido não informado"
+    }
+  }
+  try {
+    const response = await orderApi.delete(`/${order_id}`)
+    return {
+      success: true,
+      data: response.data
+    }
+  } catch(error) {
+    console.log(error)
+    if(error instanceof AxiosError) {
+      return {
+        success: false,
+        message: error.response?.data.message || "Erro ao deletar o pedido"
+      }
+    }
+    return {
+      success: false,
+      message: "Erro inesperado"
+    }
+  }
+}

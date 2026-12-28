@@ -5,6 +5,7 @@ import {
 import { useLocalSearchParams, useRouter } from "expo-router"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { getCategories } from "../actions/category"
+import { deleteOrder } from "../actions/order"
 import { Category } from "../interfaces"
 import { colors } from "@/constants/theme"
 import { FontAwesome } from "@expo/vector-icons"
@@ -27,6 +28,14 @@ export default function Order() {
     }
     setCategories(response.data)
     setLoading(false)
+  }
+
+  async function handleDeleteOrder() {
+    const response = await deleteOrder(String(orderId))
+    if(!response.success) {
+      return Alert.alert("Erro", response.message)
+    }
+    router.back()
   }
 
   useEffect(()=> {
@@ -52,7 +61,7 @@ export default function Order() {
           <Text style={styles.textHeaderContent}>
             Mesa {table}
           </Text>
-          <Pressable style={styles.iconHeaderContent}>
+          <Pressable style={styles.iconHeaderContent} onPress={handleDeleteOrder}>
             <FontAwesome name={"trash"} size={28} color={colors.primary} />
           </Pressable>
         </View>
