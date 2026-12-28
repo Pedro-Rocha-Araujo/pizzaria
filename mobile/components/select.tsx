@@ -53,7 +53,7 @@ export function Select({
                 { label || "Selecione uma opção..." }
               </Text>
               <Pressable onPress={()=>setVisible(false)}>
-                <Feather name="x" color={colors.background} size={28} />
+                <Feather name="x" color={colors.primary} size={30} />
               </Pressable>
             </View>
 
@@ -70,7 +70,9 @@ export function Select({
                     }
                     }
                   >
-                    <Text style={styles.optionText}>{item.label}</Text>
+                    <Text style={[styles.optionText, item.value === selectedValue && styles.selectedItem]}>
+                      {item.label}
+                    </Text>
                   </Pressable>
                 )
               }}
@@ -112,41 +114,47 @@ const styles = StyleSheet.create({
   },
   modalBackground: {
     flex: 1,
-    backgroundColor: "rgba(14, 14, 36, 0.9)",
+    backgroundColor: "rgba(14, 14, 36, 0.7)",
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 12
   },
   modalContent: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.backgroundInput,
+    borderWidth: 1,
+    borderColor: colors.gray,
     width: "99%",
     maxHeight: "70%",
     maxWidth: 400,
-    paddingVertical: 12,
     borderRadius: 8,
+    overflow: "hidden",
   },
   modalHeader: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 8,
-    paddingBottom: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 14,
     borderBottomWidth: 1,
-    borderColor: "#bbb"
+    borderColor: "#fff"
   },
   headerTitle: {
-    fontSize: 24,
-    fontWeight: "600"
+    color: "#fff",
+    fontSize: 26,
+    fontWeight: "bold"
   },
   optionItem: {
-    padding: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 12,
     borderBottomWidth: 1,
-    borderColor: "#bbb",
+    borderColor: colors.borderColor,
   },
   selectedItem: {
-    backgroundColor: "#bbb"
+    color: colors.primary,
+    backgroundColor: colors.background
   },
   optionText: {
-    fontSize: 15,
+    color: "#fff",
+    fontSize: 16,
   }
 })
