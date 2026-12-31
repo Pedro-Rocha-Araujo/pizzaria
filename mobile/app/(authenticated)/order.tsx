@@ -4,10 +4,10 @@ import {
 } from "react-native"
 import { useLocalSearchParams, useRouter } from "expo-router"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { getCategories } from "../actions/category"
-import { deleteOrder } from "../actions/order"
+import { getCategories } from "../../actions/category"
+import { deleteOrder } from "../../actions/order"
 import { Select } from "@/components/select"
-import { Category } from "../interfaces"
+import { Category } from "../../interfaces"
 import { colors } from "@/constants/theme"
 import { FontAwesome } from "@expo/vector-icons"
 

@@ -2,7 +2,7 @@ import { useEffect } from "react"
 import { View } from "react-native"
 import { Stack, useRouter } from "expo-router"
 import { StatusBar } from "expo-status-bar"
-import { useAuthContext } from "../contexts/AuthContext"
+import { useAuthContext } from "@/contexts/AuthContext"
 import { colors } from "@/constants/theme"
 
 export default function LayoutAuthenticated() {

@@ -1,6 +1,6 @@
 import { useEffect } from "react"
-import { View, Text, StyleSheet, ActivityIndicator } from "react-native"
-import { useAuthContext } from "./contexts/AuthContext"
+import { View, StyleSheet, ActivityIndicator } from "react-native"
+import { useAuthContext } from "@/contexts/AuthContext"
 import { colors } from "@/constants/theme"
 import { useSegments, useRouter } from "expo-router"
 

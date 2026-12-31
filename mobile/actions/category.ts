@@ -3,7 +3,7 @@ import { AxiosError } from "axios"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 
 export const categoryApi = axios.create({
-  baseURL: "http://192.168.1.36:4000/category",
+  baseURL: "http://192.168.1.38:4000/category",
   timeout: 8000,
 })
 

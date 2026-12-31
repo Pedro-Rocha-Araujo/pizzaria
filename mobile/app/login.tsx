@@ -7,7 +7,7 @@ import { colors } from "@/constants/theme"
 import Title from "@/components/title"
 import Input from "@/components/input"
 import Button from "@/components/button"
-import { useAuthContext } from "./contexts/AuthContext"
+import { useAuthContext } from "@/contexts/AuthContext"
 import { AxiosError } from "axios" 
 
 
@@ -29,7 +29,7 @@ export default function Login() {
       router.replace("/(authenticated)/dashboard")
     } catch(error) {
       if(error instanceof AxiosError) {
-        Alert.alert("Erro", error.response?.data.message)
+        Alert.alert("Erro", error.response?.data.message || "Erro ao realizar o login")
         return
       }
       Alert.alert("Erro", "Erro ao realizar o login")

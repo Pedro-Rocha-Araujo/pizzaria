@@ -3,7 +3,7 @@ import { AxiosError } from "axios"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 
 export const orderApi = axios.create({
-  baseURL: "http://192.168.1.36:4000/order",
+  baseURL: "http://192.168.1.38:4000/order",
   timeout: 8000,
 })
 

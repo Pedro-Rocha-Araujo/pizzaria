@@ -4,14 +4,14 @@ import {
 } from "react-native"
 import { useRouter } from "expo-router"
 import { StatusBar } from "expo-status-bar"
-import { useAuthContext } from "../contexts/AuthContext"
+import { useAuthContext } from "../../contexts/AuthContext"
 import { colors } from "@/constants/theme"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import Title from "@/components/title"
 import Input from "@/components/input"
 import Button from "@/components/button"
-import { createOrder } from "../actions/order"
-import { Order } from "../interfaces"
+import { createOrder } from "@/actions/order"
+import { Order } from "@/interfaces"
 
 export default function Dashboard() {
   const [table, setTable] = useState("")

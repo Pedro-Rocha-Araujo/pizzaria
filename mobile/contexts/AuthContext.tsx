@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect } from "react"
-import { authApi } from "../actions/auth"
+import { authApi } from "@/actions/auth"
 import AsyncStorage from "@react-native-async-storage/async-storage"
-import { User, LoginResponse } from "../interfaces" 
+import { User, LoginResponse } from "@/interfaces" 
 
 interface AuthProviderProps {
   children: React.ReactNode
@@ -18,7 +18,7 @@ interface AuthContextData {
 export const AuthContext = createContext({} as AuthContextData)
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [signed, setSigned] = useState<boolean>(true)
+  const [signed, setSigned] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
   const [user, setUser] = useState<User | null>(null)
 
@@ -50,12 +50,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
         email: email,
         password: password
       })
+      console.log(response.data)
       const { token, ...user } = response.data
       await AsyncStorage.setItem("@token:pizzeria", token)
       await AsyncStorage.setItem("@user:pizzeria", JSON.stringify(user))
       setUser(user)
       setSigned(true)
     } catch(error) {
+      console.log(error)
       throw error
     } finally {
       setLoading(false)
