@@ -32,7 +32,9 @@ export default function SideBar({name}: SideBarProps) {
     <nav className="hidden w-70 lg:block relative bg-background-card border-r border-gray-500 m-gray-500">
 
       <div className="mt-4 py-4 px-2 grid">
-        <h1 className="text-brand text-3xl font-bold text-center mb-1">Pizzaria</h1>
+        <h1 className="text-white text-3xl font-bold text-center mb-1">
+          Pizza<span className="text-brand">App</span>
+        </h1>
         <span className="text-gray-300 text-center">{name}</span>
       </div>
 

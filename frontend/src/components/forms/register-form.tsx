@@ -31,8 +31,8 @@ export default function RegisterForm() {
   return (
     <div  
       className="w-full max-w-2xl py-1 flex-col items-center border border-border-inputs rounded-lg bg-background-card">
-      <h1 className="text-center font-bold text-4xl 1sm:text-5xl pt-10 pb-2 text-brand">
-        Pizzaria
+      <h1 className="text-center font-bold text-4xl 1sm:text-5xl pt-10 pb-2 text-white">
+        Pizza<span className="text-brand">App</span>
       </h1>
       <form onSubmit={handleSubmit(handleRegister)} className="w-full space-y-3 py-2 px-3">
 
@@ -77,6 +77,7 @@ export default function RegisterForm() {
           <input 
             className="p-2 rounded-md text-white border border-border-inputs text-sm"
             placeholder="Digite sua senha"
+            type="password"
             { ...register("password", {
               required: "A senha é obrigatória",
               minLength: { value: 3, message: "A senha precisa ter pelo menos 3 caracteres" }

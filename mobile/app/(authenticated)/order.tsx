@@ -60,7 +60,7 @@ export default function Order() {
     <View style={styles.container}>
 
       <View style={styles.header}>
-        <View style={[styles.headerContent, { paddingTop: insets.top*1.2, paddingBottom: insets.top/2 }]}>
+        <View style={[styles.headerContent, { paddingTop: insets.top*1.3, paddingBottom: insets.top/2 }]}>
           <Text style={styles.textHeaderContent}>
             Mesa {table}
           </Text>

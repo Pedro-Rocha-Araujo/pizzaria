@@ -24,7 +24,9 @@ export default function MobileSideBar() {
 
   return (
     <nav className="lg:hidden bg-background-card w-full">
-      <h1 className="text-brand text-5xl font-bold text-center py-4">Pizzaria</h1>
+      <h1 className="text-white text-4xl font-bold text-center py-4">
+        Pizza<span className="text-brand">App</span>
+      </h1>
       <div className="flex justify-center border-y border-y-gray-600">
         { links.map((link)=> {
           return (
