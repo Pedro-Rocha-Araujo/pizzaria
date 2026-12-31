@@ -20,7 +20,7 @@ export default function Order() {
   const [loading, setLoading] = useState<boolean>(true)
   const [selectedCategory, setSelectedCategory] = useState("")
   const [selectedProduct, setSelectedProduct] = useState("")
-  const [quantity, setQuantity] = useState<number>(0)
+  const [quantity, setQuantity] = useState<number>(1)
 
   const insets = useSafeAreaInsets()
 
@@ -33,6 +33,18 @@ export default function Order() {
       return Alert.alert("Erro", response.message)
     }
     router.back()
+  }
+
+  function handleQuantity(operation: boolean) {
+    if(operation === true) {
+      setQuantity(quantity+1)
+      return
+    }
+    if(quantity===1) {
+      Alert.alert("Erro", "A quantidade mínima do produto é 1")
+      return
+    } 
+    setQuantity(quantity-1)
   }
   
   useEffect(()=> {
@@ -137,7 +149,10 @@ export default function Order() {
               <Text style={styles.title}>
                 Quantidade
               </Text>
-              <QuantityControl />
+              <QuantityControl 
+                quantity={quantity}
+                handleQuantity={handleQuantity}
+              />
             </View> 
           ) }
 

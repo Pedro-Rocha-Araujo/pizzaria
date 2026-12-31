@@ -2,18 +2,23 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native"
 import { Entypo } from "@expo/vector-icons"
 import { colors } from "@/constants/theme"
 
-export default function QuantityControl() {
+interface QuantityControlProps {
+  quantity: number,
+  handleQuantity: (operation: boolean)=> void
+}
+
+export default function QuantityControl({ quantity, handleQuantity }: QuantityControlProps) {
  return (
   <View style={styles.container}>
 
-    <TouchableOpacity style={[styles.button, styles.left]}>
-      <Entypo name="plus" color={colors.background} size={22} />
+    <TouchableOpacity onPress={()=>handleQuantity(false)} style={[styles.button, styles.left]}>
+      <Entypo name="minus" color={colors.background} size={22} />
     </TouchableOpacity>
 
-    <Text style={styles.text}>0</Text>
+    <Text style={styles.text}>{quantity}</Text>
 
-    <TouchableOpacity style={[styles.button, styles.right]}>
-      <Entypo name="minus" color={colors.background} size={22} />
+    <TouchableOpacity onPress={()=>handleQuantity(true)} style={[styles.button, styles.right]}>
+      <Entypo name="plus" color={colors.background} size={22} />
     </TouchableOpacity>
 
   </View>
