@@ -12,6 +12,19 @@ export interface Category {
   updatedAt: string
 }
 
+export interface Product {
+  id: string,
+  name: string,
+  price: number,
+  description: string,
+  category_id: string,
+  disabled: boolean,
+  category: Category,
+  banner: string,
+  createdAt: string,
+  updatedAt: string,
+}
+
 export interface Item {
   id: string,
   amount: number,

@@ -5,33 +5,25 @@ import {
 import { useLocalSearchParams, useRouter } from "expo-router"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { getCategories } from "../../actions/category"
+import { getProductsByCategory } from "@/actions/product"
 import { deleteOrder } from "../../actions/order"
 import { Select } from "@/components/select"
-import { Category } from "../../interfaces"
+import { Category, Product } from "../../interfaces"
 import { colors } from "@/constants/theme"
 import { FontAwesome } from "@expo/vector-icons"
 
 export default function Order() {
   const [categories, setCategories] = useState<Category[]>()
-  const [loading, setLoading] = useState<boolean>(true)
+  const [products, setProducts] = useState<Product[]>([])
 
+  const [loading, setLoading] = useState<boolean>(true)
   const [selectedCategory, setSelectedCategory] = useState("")
+  const [selectedProduct, setSelectedProduct] = useState("")
 
   const insets = useSafeAreaInsets()
 
   const router = useRouter()
   const { table, orderId } = useLocalSearchParams()  
-
-  async function handleGetCategories() {
-    const response = await getCategories()
-    if(!response.success) {
-      Alert.alert("Erro", response.message)
-      setLoading(false)
-      return
-    }
-    setCategories(response.data)
-    setLoading(false)
-  }
 
   async function handleDeleteOrder() {
     const response = await deleteOrder(String(orderId))
@@ -40,10 +32,35 @@ export default function Order() {
     }
     router.back()
   }
-
+  
   useEffect(()=> {
+    async function handleGetCategories() {
+      const response = await getCategories()
+      if(!response.success) {
+        Alert.alert("Erro", response.message)
+        setLoading(false)
+        return
+      }
+      setCategories(response.data)
+      setLoading(false)
+    }
     handleGetCategories()
   }, [])
+
+  useEffect(()=> {
+    async function handleGetProductByCategory() {
+      if(!selectedCategory) {
+        return
+      }
+      const response = await getProductsByCategory(selectedCategory)
+      if(!response.success) {
+        return
+      }
+      setProducts(response.data)
+    }
+    handleGetProductByCategory()
+  }, [selectedCategory])
+
 
   if(loading) {
     return (
@@ -72,22 +89,47 @@ export default function Order() {
 
       <View style={styles.body}>
 
-        <ScrollView style={styles.categoriesContainer}>
-          <Text style={styles.title}>
-            Categorias
-          </Text>
-          <Select 
-            options={categories?.map((cat) =>{
-              return {
-                label: cat.name,
-                value: cat.id
-              }
-            })}
-            label={"Categorias:"}
-            placeholder={"Selecione a categoria do produto"}
-            selectedValue={selectedCategory}
-            onValueChange={setSelectedCategory}
-          />
+        <ScrollView style={styles.selectsContainer}>
+
+          <View>
+            <Text style={styles.title}>
+              Categorias
+            </Text>
+            <Select 
+              options={categories?.map((cat) =>{
+                return {
+                  label: cat.name,
+                  value: cat.id
+                }
+              })}
+              label={"Categorias:"}
+              placeholder={"Selecione a categoria do produto"}
+              selectedValue={selectedCategory}
+              onValueChange={setSelectedCategory}
+            />
+          </View>
+          
+          { products.length>0 && (
+            <View style={styles.selectProductsContainer}>
+              <Text style={styles.title}>
+                Produtos
+              </Text>
+              <Select 
+                options={products?.map((prod) =>{
+                  return {
+                    label: prod.name,
+                    value: prod.id
+                  }
+                })}
+                label={"Produtos:"}
+                placeholder={"Selecione o produto"}
+                selectedValue={selectedProduct}
+                onValueChange={setSelectedProduct}
+              />
+            </View>
+          ) }
+
+
         </ScrollView>
 
         <View style={styles.itemsContainer}>
@@ -118,7 +160,7 @@ const styles = StyleSheet.create({
     color: colors.primary,
     fontSize: 22,
     fontWeight: 600,
-    marginBottom: 6,
+    marginBottom: 10,
   },
   header: {
     borderBottomWidth: 1,
@@ -141,17 +183,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderRadius: 4
   },
-
   body: {
     marginTop: 24,
     gap: 24,
   },
-
-  categoriesContainer: {
-    paddingHorizontal: 16
+  selectsContainer: {
+    paddingHorizontal: 16,
   },
-
+  selectProductsContainer: {
+    marginTop: 18
+  },
   itemsContainer: {
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
   }
 })

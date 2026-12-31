@@ -21,7 +21,7 @@ productRouter.get(
   new ListProductController().handle
 )
 productRouter.get(
-  "/category/product/:category_id", 
+  "/product/category/:category_id", 
   AuthMiddleware,
   validateSchema(categoryPrductsSchema),
   new CategoryProductController().handle
