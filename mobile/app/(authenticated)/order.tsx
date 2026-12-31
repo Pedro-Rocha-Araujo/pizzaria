@@ -203,8 +203,8 @@ export default function Order() {
                 {items.map((item)=> {
                   return (
                     <View style={styles.item}>
-                      <Text style={styles.textItem}>Produto</Text>
-                      
+                      <Text style={styles.textItem}>{item.product.name}</Text>
+                      <FontAwesome style={styles.itemButton} name="trash" color={colors.primary} size={22} />
                     </View>
                   )
                 })}
@@ -264,7 +264,6 @@ const styles = StyleSheet.create({
   },
   body: {
     marginTop: 24,
-    gap: 24,
   },
   selectsContainer: {
     paddingHorizontal: 16, 
@@ -275,12 +274,28 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   itemsContainer: {
+    gap: 12,
+    marginTop: 4
   },
   item: {
-
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.borderColor,
+    backgroundColor: colors.backgroundInput
   },
   textItem: {
     color: colors.primary,
     fontSize: 18
+  },
+  itemButton: {
+    backgroundColor: colors.red,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 6
   }
 })

@@ -29,6 +29,7 @@ export interface Item {
   id: string,
   amount: number,
   order_id: string,
+  product: Product,
   product_id: string
   createdAt: string,
   updatedAt: string
