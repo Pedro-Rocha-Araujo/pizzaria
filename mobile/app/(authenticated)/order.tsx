@@ -7,7 +7,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { getCategories } from "../../actions/category"
 import { getProductsByCategory } from "@/actions/product"
 import { deleteOrder } from "../../actions/order"
-import { Select } from "@/components/select"
+import Select from "@/components/Select"
+import QuantityControl from "@/components/QuantityConrol"
 import { Category, Product } from "../../interfaces"
 import { colors } from "@/constants/theme"
 import { FontAwesome } from "@expo/vector-icons"
@@ -19,6 +20,7 @@ export default function Order() {
   const [loading, setLoading] = useState<boolean>(true)
   const [selectedCategory, setSelectedCategory] = useState("")
   const [selectedProduct, setSelectedProduct] = useState("")
+  const [quantity, setQuantity] = useState<number>(0)
 
   const insets = useSafeAreaInsets()
 
@@ -56,6 +58,7 @@ export default function Order() {
       if(!response.success) {
         return
       }
+      setSelectedProduct("")
       setProducts(response.data)
     }
     handleGetProductByCategory()
@@ -129,6 +132,15 @@ export default function Order() {
             </View>
           ) }
 
+          { selectedProduct && (
+            <View>
+              <Text style={styles.title}>
+                Quantidade
+              </Text>
+              <QuantityControl />
+            </View> 
+          ) }
+
 
         </ScrollView>
 
@@ -191,7 +203,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   selectProductsContainer: {
-    marginTop: 18
+    marginVertical: 18
   },
   itemsContainer: {
     paddingHorizontal: 16,

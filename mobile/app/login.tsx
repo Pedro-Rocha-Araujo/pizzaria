@@ -4,9 +4,9 @@ import {
 } from "react-native"
 import { useRouter } from "expo-router"
 import { colors } from "@/constants/theme"
-import Title from "@/components/title"
-import Input from "@/components/input"
-import Button from "@/components/button"
+import Title from "@/components/Title"
+import Input from "@/components/Input"
+import Button from "@/components/Button"
 import { useAuthContext } from "@/contexts/AuthContext"
 import { AxiosError } from "axios" 
 

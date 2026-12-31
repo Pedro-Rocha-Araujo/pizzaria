@@ -16,7 +16,7 @@ interface SelectProps {
   placeholder?: string
 }
 
-export function Select({ 
+export default function Select({ 
   label, options, selectedValue, onValueChange, placeholder="Selecione..." 
 }: SelectProps) {
 
