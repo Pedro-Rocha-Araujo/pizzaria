@@ -6,16 +6,18 @@ import { useLocalSearchParams, useRouter } from "expo-router"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { getCategories } from "../../actions/category"
 import { getProductsByCategory } from "@/actions/product"
-import { deleteOrder } from "../../actions/order"
+import { deleteOrder, addOrderItem } from "../../actions/order"
 import Select from "@/components/Select"
+import Button from "@/components/Button"
 import QuantityControl from "@/components/QuantityConrol"
-import { Category, Product } from "../../interfaces"
+import { Category, Item, Product } from "../../interfaces"
 import { colors } from "@/constants/theme"
 import { FontAwesome } from "@expo/vector-icons"
 
 export default function Order() {
   const [categories, setCategories] = useState<Category[]>()
   const [products, setProducts] = useState<Product[]>([])
+  const [items, setItems] = useState<Item[]>([])
 
   const [loading, setLoading] = useState<boolean>(true)
   const [selectedCategory, setSelectedCategory] = useState("")
@@ -71,10 +73,35 @@ export default function Order() {
         return
       }
       setSelectedProduct("")
+      setQuantity(1)
       setProducts(response.data)
     }
     handleGetProductByCategory()
   }, [selectedCategory])
+
+  async function handleAddOrderItem() {
+    if(!selectedProduct) {
+      Alert.alert("Erro", "Selecione o produto que deseja adicionar")
+      return
+    }
+    if(!quantity) {
+      Alert.alert("Erro", "Selecione a quantidade do produto que deseja adicionar")
+      return
+    }
+    const response = await addOrderItem({ 
+      order_id: String(orderId),
+      product_id: selectedProduct,
+      amount: quantity
+    })
+    if(!response.success) {
+      Alert.alert("Erro", response.message)
+      return
+    }
+    setItems([...items, response.data.product])
+    setSelectedCategory("")
+    setSelectedProduct("")
+    setQuantity(1)
+  }
 
 
   if(loading) {
@@ -104,7 +131,7 @@ export default function Order() {
 
       <View style={styles.body}>
 
-        <ScrollView style={styles.selectsContainer}>
+        <ScrollView contentContainerStyle={styles.selectsContainer}>
 
           <View>
             <Text style={styles.title}>
@@ -125,7 +152,7 @@ export default function Order() {
           </View>
           
           { products.length>0 && (
-            <View style={styles.selectProductsContainer}>
+            <View>
               <Text style={styles.title}>
                 Produtos
               </Text>
@@ -156,14 +183,39 @@ export default function Order() {
             </View> 
           ) }
 
+          { selectedProduct && (
+            <Button 
+              text="Adicionar"
+              style={styles.addProductButton}
+              onPress={()=>handleAddOrderItem()}
+            />
+          ) }
+
+          { items.length > 0 && (
+            <View>
+
+              <Text style={styles.title}>
+                Itens do pedido
+              </Text>
+
+              <View style={styles.itemsContainer}>
+
+                {items.map((item)=> {
+                  return (
+                    <View style={styles.item}>
+                      <Text style={styles.textItem}>Produto</Text>
+                      
+                    </View>
+                  )
+                })}
+
+              </View>
+
+            </View>
+          ) }
 
         </ScrollView>
 
-        <View style={styles.itemsContainer}>
-          <Text style={styles.title}>
-            Items
-          </Text>
-        </View>
 
       </View>
       
@@ -215,12 +267,20 @@ const styles = StyleSheet.create({
     gap: 24,
   },
   selectsContainer: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 16, 
+    gap: 14
   },
-  selectProductsContainer: {
-    marginVertical: 18
+  addProductButton: {
+    backgroundColor: colors.brand,
+    marginTop: 4,
   },
   itemsContainer: {
-    paddingHorizontal: 16,
+  },
+  item: {
+
+  },
+  textItem: {
+    color: colors.primary,
+    fontSize: 18
   }
 })

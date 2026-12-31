@@ -9,7 +9,7 @@ export class CategoryProductService {
   async execute({ category_id }: CategoryProductServiceProps) {
     const checkCategory = await prisma.category.findFirst({
       where: {
-        id: category_id
+        id: category_id,
       }
     })
     if(!checkCategory) {
@@ -17,7 +17,8 @@ export class CategoryProductService {
     }
     const products = await prisma.product.findMany({
       where: {
-        category_id: category_id
+        category_id: category_id,
+        disabled: false
       },
       select: {
         id: true,

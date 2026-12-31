@@ -2,6 +2,12 @@ import axios from "axios"
 import { AxiosError } from "axios"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 
+interface AddOrderItemProps {
+  order_id: string,
+  product_id: string
+  amount: number,
+}
+
 export const orderApi = axios.create({
   baseURL: "http://192.168.1.38:4000/order",
   timeout: 8000,
@@ -80,6 +86,31 @@ export async function deleteOrder(order_id: string) {
       return {
         success: false,
         message: error.response?.data.message || "Erro ao deletar o pedido"
+      }
+    }
+    return {
+      success: false,
+      message: "Erro inesperado"
+    }
+  }
+}
+
+export async function addOrderItem({order_id, product_id, amount}: AddOrderItemProps) {
+  try {
+    const response = await orderApi.post(`/add-item/${order_id}`, {
+      product_id: product_id,
+      amount: Number(amount)
+    })
+    return {
+      success: true,
+      data: response.data
+    }
+  } catch(error) {
+    console.log(error)
+    if(error instanceof AxiosError) {
+      return {
+        success: false,
+        message: error.response?.data.message || "Erro ao adicionar o item"
       }
     }
     return {

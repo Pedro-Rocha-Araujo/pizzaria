@@ -50,7 +50,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
         email: email,
         password: password
       })
-      console.log(response.data)
       const { token, ...user } = response.data
       await AsyncStorage.setItem("@token:pizzeria", token)
       await AsyncStorage.setItem("@user:pizzeria", JSON.stringify(user))
