@@ -12,6 +12,11 @@ interface DeleteOrderItemProps {
   item_id: string,
 }
 
+interface SendOrderToProductionProps {
+  order_id: string,
+  name: string
+}
+
 export const orderApi = axios.create({
   baseURL: "http://192.168.1.38:4000/order",
   timeout: 8000,
@@ -145,6 +150,30 @@ export async function deleteOrderItem({ item_id }: DeleteOrderItemProps) {
     return {
       success: false,
       message: "Erro ao deletar o item"
+    }
+  }
+}
+
+export async function sendOrderToProduction({ order_id, name }: SendOrderToProductionProps) {
+  try {
+    const response = await orderApi.patch(`/send/${order_id}`, {
+      name: name
+    })
+    return {
+      success: true,
+      data: response.data
+    }
+  } catch(error) {
+    if(error instanceof AxiosError) {
+      return {
+        success: false,
+        statusCode: error.response?.status,
+        message: error.response?.data.message || "Erro ao enviar o produto para a produção"
+      }
+    }
+    return {
+      success: false,
+      message: "Erro inesperado"
     }
   }
 }

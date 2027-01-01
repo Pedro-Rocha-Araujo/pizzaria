@@ -33,6 +33,9 @@ export default function Order() {
   async function handleDeleteOrder() {
     const response = await deleteOrder(String(orderId))
     if(!response.success) {
+      if(response.statusCode === 401) {
+        return router.push("/login")
+      }
       return Alert.alert("Erro", response.message)
     }
     router.back()
@@ -48,6 +51,16 @@ export default function Order() {
       return
     } 
     setQuantity(quantity-1)
+  }
+
+  function advanceOrderConfirm() {
+    if(items.length === 0) {
+      return
+    }
+    router.push({
+      pathname: "/(authenticated)/finish",
+      params: { order_id: orderId, table: table }
+    })
   }
   
   useEffect(()=> {
@@ -136,9 +149,9 @@ export default function Order() {
         </View>
       </View>
 
-      <View style={styles.body}>
+      <View style={[styles.body, { marginBottom: insets.bottom + 22 }]}>
 
-        <ScrollView contentContainerStyle={styles.selectsContainer}>
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.selectsContainer}>
 
           <View>
             <Text style={styles.title}>
@@ -222,6 +235,14 @@ export default function Order() {
             </View>
           ) }
 
+          { items.length > 0 && (
+            <Button 
+              text="Avançar"
+              style={{ backgroundColor: colors.green }}
+              onPress={()=>advanceOrderConfirm()}
+            />
+          ) }
+
         </ScrollView>
 
 
@@ -271,11 +292,12 @@ const styles = StyleSheet.create({
     borderRadius: 4
   },
   body: {
+    flex: 1,
     marginTop: 24,
   },
   selectsContainer: {
     paddingHorizontal: 16, 
-    gap: 14
+    gap: 14,
   },
   addProductButton: {
     backgroundColor: colors.brand,

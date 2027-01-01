@@ -31,6 +31,7 @@ export default function LayoutAuthenticated() {
       }}>
         <Stack.Screen name="dashboard" options={{ headerShown: false }} />
         <Stack.Screen name="order" options={{ headerShown: false }} />
+        <Stack.Screen name="finish" options={{ headerShown: true, headerTitle: "Finalizar Pedido" }} />
       </Stack>
     </View> 
   )

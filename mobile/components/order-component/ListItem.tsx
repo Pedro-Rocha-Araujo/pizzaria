@@ -4,6 +4,7 @@ import { FontAwesome } from "@expo/vector-icons"
 import { Item } from "@/interfaces"
 import { deleteOrderItem } from "@/actions/order"
 import { useRouter } from "expo-router"
+import { formatPrice } from "@/config/currency"
 
 interface ListItemProps {
   item: Item,
@@ -29,7 +30,12 @@ export default function ListItem({ item, setItems }: ListItemProps) {
 
   return (
     <View style={styles.item}>
-      <Text style={styles.textItem}>{item.product.name} - {item.amount}x</Text>
+      <View>
+        <Text style={styles.textItem}>{item.product.name}</Text>
+        <Text style={styles.priceItem}>
+          {item.amount}x - {formatPrice(item.product.price*item.amount)}
+        </Text>
+      </View>
       <FontAwesome 
         onPress={()=>handleDeleteOrderItem()}
         style={styles.itemButton} 
@@ -47,7 +53,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingVertical: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     borderRadius: 10,
     borderWidth: 1,
     borderColor: colors.borderColor,
@@ -56,6 +62,10 @@ const styles = StyleSheet.create({
   textItem: {
     color: colors.primary,
     fontSize: 16,
+  },
+  priceItem: {
+    color: "#bbb",
+    fontSize: 14,
   },
   itemButton: {
     backgroundColor: colors.red,
