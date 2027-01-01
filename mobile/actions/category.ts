@@ -41,6 +41,7 @@ export async function getCategories() {
     if(error instanceof AxiosError) {
       return {
         success: false,
+        statusCode: error.response?.status,
         message: error.response?.data.message || "Erro ao buscar as categorias"
       }
     }

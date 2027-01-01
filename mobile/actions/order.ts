@@ -57,6 +57,7 @@ export async function createOrder(stringTable: string) {
     if(error instanceof AxiosError) {
       return {
         success: false,
+        statusCode: error.response?.status,
         message: error.response?.data.message || "Erro ao cadastrar o pedido"
       }
     }
@@ -85,6 +86,7 @@ export async function deleteOrder(order_id: string) {
     if(error instanceof AxiosError) {
       return {
         success: false,
+        statusCode: error.response?.status,
         message: error.response?.data.message || "Erro ao deletar o pedido"
       }
     }
@@ -110,6 +112,7 @@ export async function addOrderItem({order_id, product_id, amount}: AddOrderItemP
     if(error instanceof AxiosError) {
       return {
         success: false,
+        statusCode: error.response?.status,
         message: error.response?.data.message || "Erro ao adicionar o item"
       }
     }
