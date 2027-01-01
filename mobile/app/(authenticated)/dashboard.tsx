@@ -11,7 +11,6 @@ import Title from "@/components/Title"
 import Input from "@/components/Input"
 import Button from "@/components/Button"
 import { createOrder } from "@/actions/order"
-import { Order } from "@/interfaces"
 
 export default function Dashboard() {
   const [table, setTable] = useState("")
@@ -29,6 +28,9 @@ export default function Dashboard() {
       setLoading(true)
       const response = await createOrder(table.trim())
       if(!response.success) {
+        if(response.statusCode === 401) {
+          return router.push("/login")
+        }
         return Alert.alert("Erro", response.message)
       }
       setTable("")
