@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, KeyboardAvoidingView, Alert } from "react-native"
+import { View, Text, StyleSheet, KeyboardAvoidingView, Alert, ScrollView } from "react-native"
 import { useLocalSearchParams, useRouter } from "expo-router"
 import { sendOrderToProduction } from "@/actions/order"
 import { useState } from "react"
@@ -32,42 +32,47 @@ export default function Finish() {
   }
 
   return (
-    <KeyboardAvoidingView style={styles.body}>
-      <Title 
-        textBase="Pizza"
-        textBrand="App"
-      />
-      <View style={styles.container}>
-        <Text style={styles.text}>
-          Mesa {table}
-        </Text>
-        <Input 
-          placeholder="Digite o nome do cliente"
-          onChangeText={(e)=>setName(e)}
-          placeholderTextColor={colors.primary}
+    <KeyboardAvoidingView style={styles.body} behavior="padding">
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" >
+        <Title 
+          textBase="Pizza"
+          textBrand="App"
         />
-        <Button 
-          text="Finalizar"
-          style={styles.button}
-          onPress={()=>handleSendOrderToProduction()}
-        />
-      </View>
+        <View style={styles.container}>
+          <Text style={styles.text}>
+            Mesa {table}
+          </Text>
+          <Input 
+            placeholder="Digite o nome do cliente"
+            onChangeText={(e)=>setName(e)}
+            placeholderTextColor={colors.primary}
+          />
+          <Button 
+            text="Finalizar"
+            style={styles.button}
+            onPress={()=>handleSendOrderToProduction()}
+          />
+        </View>
+
+      </ScrollView>
     </KeyboardAvoidingView>
   )
 }
 
 const styles = StyleSheet.create({
   body: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  scroll: {
     flexGrow: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: colors.background,
   },
   container: {
-    alignItems: "center",
-    justifyContent: "center",
     gap: 12,
-    width: "98%"
+    width: "94%",
+    marginBottom: 90,
   },
   text: {
     color: colors.primary,
