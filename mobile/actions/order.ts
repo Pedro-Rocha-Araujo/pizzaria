@@ -8,6 +8,10 @@ interface AddOrderItemProps {
   amount: number,
 }
 
+interface DeleteOrderItemProps {
+  item_id: string,
+}
+
 export const orderApi = axios.create({
   baseURL: "http://192.168.1.38:4000/order",
   timeout: 8000,
@@ -119,6 +123,28 @@ export async function addOrderItem({order_id, product_id, amount}: AddOrderItemP
     return {
       success: false,
       message: "Erro inesperado"
+    }
+  }
+}
+
+export async function deleteOrderItem({ item_id }: DeleteOrderItemProps) {
+  try {
+    const response = await orderApi.delete(`/delete-item/${item_id}`)
+    return {
+      success: true,
+      data: response.data
+    }
+  } catch(error) {
+    if(error instanceof AxiosError) {
+      return {
+        success: false,
+        statusCode: error.response?.status,
+        message: error.response?.data.message || "Erro ao deletar o item"
+      }
+    }
+    return {
+      success: false,
+      message: "Erro ao deletar o item"
     }
   }
 }

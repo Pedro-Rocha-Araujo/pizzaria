@@ -104,6 +104,12 @@ export default function Order() {
     setQuantity(1)
   }
 
+  function handleFilterItem(item_id: string) {
+    setItems(items.filter((item)=> {
+      return item.id !== item_id
+    }))
+  }
+
 
   if(loading) {
     return (
@@ -206,6 +212,7 @@ export default function Order() {
                     <ListItem 
                       key={item.id}
                       item={item}
+                      setItems={handleFilterItem}
                     />
                   )
                 })}
