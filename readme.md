@@ -2,16 +2,18 @@
 
 Sistema Full-stack desenvolvido para atender às necessidades operacionais de uma pizzaria, permitindo o gerenciamento de produtos, categorias e pedidos por meio de uma aplicação desktop e mobile.
 
+<img width="1536" height="1024" alt="Thumbnail" src="https://github.com/user-attachments/assets/666334b1-721d-4f75-ab3c-491767bb908a" />
+
 ## 🧑‍💻 Desenvolvimento
 
-### 1. Front-end 🎨
+### Front-end 🎨
 - Next.js (React.js)
 - Expo (React Native)
 - TypeScript
 - Tailwind CSS
 - React Hook Form
 
-### 2. Back-end 🔒
+### Back-end 🔒
 - Node.js (Express)
 - TypeScript
 - Bcrypt (criptografia de senhas)
