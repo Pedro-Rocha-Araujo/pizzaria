@@ -18,7 +18,7 @@ interface AuthContextData {
 export const AuthContext = createContext({} as AuthContextData)
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [signed, setSigned] = useState<boolean>(true)
+  const [signed, setSigned] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
   const [user, setUser] = useState<User | null>(null)
 
