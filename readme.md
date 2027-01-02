@@ -18,6 +18,7 @@ Sistema Full-stack desenvolvido para atender às necessidades operacionais de um
 - TypeScript
 - Bcrypt (criptografia de senhas)
 - JWT (autenticação)
+- Validação de dados (zod)
 - Arquitetura MVC
 - Prisma ORM
 - PostgreSQL
